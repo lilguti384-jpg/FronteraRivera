@@ -377,4 +377,7 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 
 .next-match-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:28px auto 0;max-width:944px;align-items:start}
 .next-match-gallery .next-match-photo{margin:0 auto;min-width:0}
-@media(min-width:768px){.next-match-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.next-match-gallery{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.next-match-gallery>.next-match-photo{width:100%;max-width:460px;grid-column:auto}}
+
+/* Mantener el escudo visitante más pequeño en pantallas móviles. */
+@media(max-width:767px){.next-match-crest-away img{width:55%;height:55%;object-fit:contain}}
