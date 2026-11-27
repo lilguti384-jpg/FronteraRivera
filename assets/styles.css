@@ -371,3 +371,6 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .next-match-status{flex-shrink:0}
 .next-match-crest-away img{width:70%;height:70%;object-fit:contain}
 @media(max-width:600px){.next-match-header h2{font-size:clamp(1.5rem,6vw,2.15rem);line-height:1.15}}
+
+/* Foto Sub-17 compacta en computadora; conservar tamaño móvil. */
+@media(min-width:768px){.next-match-photo{max-width:460px}}
