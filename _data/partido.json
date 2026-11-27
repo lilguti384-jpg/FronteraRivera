@@ -9,5 +9,103 @@
   "entradas": {
     "estado": "Venta de entradas por confirmar",
     "detalle": "Cuando haya información oficial de entradas, la vas a encontrar aquí."
-  }
+  },
+  "tabla": [
+    {
+      "posicion": 1,
+      "nombre": "Huracán del Paso de la Arena U17",
+      "jugados": 4,
+      "ganados": 3,
+      "empatados": 0,
+      "perdidos": 1,
+      "diferencia": "+20",
+      "goles": "25:5",
+      "ultimos": "G G G P",
+      "puntos": 9
+    },
+    {
+      "posicion": 2,
+      "nombre": "Club Frontera Rivera U17",
+      "jugados": 3,
+      "ganados": 2,
+      "empatados": 0,
+      "perdidos": 1,
+      "diferencia": "+2",
+      "goles": "7:5",
+      "ultimos": "P G G",
+      "puntos": 6
+    },
+    {
+      "posicion": 3,
+      "nombre": "CA Mar de Fondo U17",
+      "jugados": 2,
+      "ganados": 2,
+      "empatados": 0,
+      "perdidos": 0,
+      "diferencia": "+2",
+      "goles": "6:4",
+      "ultimos": "G G",
+      "puntos": 6
+    },
+    {
+      "posicion": 4,
+      "nombre": "CA Dilio Sport U17",
+      "jugados": 3,
+      "ganados": 1,
+      "empatados": 0,
+      "perdidos": 2,
+      "diferencia": "-1",
+      "goles": "5:6",
+      "ultimos": "G P P",
+      "puntos": 3
+    },
+    {
+      "posicion": 5,
+      "nombre": "El Tanque Sisley U17",
+      "jugados": 3,
+      "ganados": 1,
+      "empatados": 0,
+      "perdidos": 2,
+      "diferencia": "-9",
+      "goles": "5:14",
+      "ultimos": "P G P",
+      "puntos": 3
+    },
+    {
+      "posicion": 6,
+      "nombre": "Montevideo Boca Juniors U17",
+      "jugados": 2,
+      "ganados": 1,
+      "empatados": 0,
+      "perdidos": 1,
+      "diferencia": "-9",
+      "goles": "4:13",
+      "ultimos": "P G",
+      "puntos": 3
+    },
+    {
+      "posicion": 7,
+      "nombre": "Institución Atlética Potencia U17",
+      "jugados": 1,
+      "ganados": 0,
+      "empatados": 0,
+      "perdidos": 1,
+      "diferencia": "-2",
+      "goles": "1:3",
+      "ultimos": "P",
+      "puntos": 0
+    },
+    {
+      "posicion": 8,
+      "nombre": "Uruguay Montevideo U17",
+      "jugados": 2,
+      "ganados": 0,
+      "empatados": 0,
+      "perdidos": 2,
+      "diferencia": "-3",
+      "goles": "2:5",
+      "ultimos": "P P",
+      "puntos": 0
+    }
+  ]
 }

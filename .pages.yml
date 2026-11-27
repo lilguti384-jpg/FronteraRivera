@@ -900,6 +900,24 @@ content:
           - name: jugados
             label: "Partidos jugados"
             type: number
+          - name: ganados
+            label: "Partidos ganados"
+            type: number
+          - name: empatados
+            label: "Partidos empatados"
+            type: number
+          - name: perdidos
+            label: "Partidos perdidos"
+            type: number
+          - name: diferencia
+            label: "Diferencia de goles"
+            type: string
+          - name: goles
+            label: "Goles a favor:en contra"
+            type: string
+          - name: ultimos
+            label: "Últimos resultados (G E P, separados por espacios)"
+            type: string
           - name: puntos
             label: "Puntos"
             type: number
@@ -1484,6 +1502,24 @@ content:
           - name: jugados
             label: "Partidos jugados"
             type: number
+          - name: ganados
+            label: "Partidos ganados"
+            type: number
+          - name: empatados
+            label: "Partidos empatados"
+            type: number
+          - name: perdidos
+            label: "Partidos perdidos"
+            type: number
+          - name: diferencia
+            label: "Diferencia de goles"
+            type: string
+          - name: goles
+            label: "Goles a favor:en contra"
+            type: string
+          - name: ultimos
+            label: "Últimos resultados (G E P, separados por espacios)"
+            type: string
           - name: puntos
             label: "Puntos"
             type: number
