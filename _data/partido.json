@@ -1,25 +1,13 @@
 {
   "titulo": "PRÓXIMO PARTIDO",
-  "competencia": "",
-  "rival": "Rival por confirmar",
-  "escudo_rival": "",
-  "fecha": "",
-  "hora": "",
-  "estadio": "",
-  "lugar": "",
-  "nota": "Los detalles del próximo encuentro se publicarán cuando estén confirmados.",
-  "resultado": {
-    "rival": "",
-    "fecha": "",
-    "marcador": "",
-    "resumen": ""
-  },
+  "competencia": "COPA PLATA 2026 (SUB 17)",
+  "rival": "POTENCIA",
+  "escudo_rival": "/assets/img/escudopotencia.png",
+  "fecha": "SÁBADO",
+  "lugar": "Montevideo",
+  "nota": "Partido muy importante para el rojo este fin de semana para perfilarse por la pelea del campeonato clausura.",
   "entradas": {
     "estado": "Venta de entradas por confirmar",
-    "detalle": "Cuando haya información oficial de entradas, la vas a encontrar aquí.",
-    "url": ""
-  },
-  "fixture": [],
-  "tabla": [],
-  "estadisticas": []
+    "detalle": "Cuando haya información oficial de entradas, la vas a encontrar aquí."
+  }
 }
