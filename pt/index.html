@@ -66,7 +66,7 @@ lang: pt-BR
       <div class="next-match-duel">
         <div class="next-match-team">
           <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
-          <h3>FRONTERA<br>RIVERA</h3>
+          <h3>FRONTERA</h3>
         </div>
         <div class="next-match-versus" aria-label="Contra"><span>VS</span><small>PRÓXIMA RODADA</small></div>
         <div class="next-match-team">
@@ -80,15 +80,22 @@ lang: pt-BR
           <h3>{{ site.data.pt.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
-      <div class="next-match-details">
+      <div class="next-match-details next-match-details--compact">
         <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DATA E HORA</span><strong>{{ site.data.pt.partido.fecha | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.pt.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
-        <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.pt.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
+        {% comment %}Estadio oculto temporalmente hasta confirmar.
+<div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.pt.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
+{% endcomment %}
         <div><span class="next-match-detail-label"><span aria-hidden="true">⌖</span> LOCAL</span><strong>{{ site.data.pt.partido.lugar | default: "Lugar por confirmar" | escape }}</strong></div>
       </div>
       {% if site.data.pt.partido.nota and site.data.pt.partido.nota != "" %}
         <p class="next-match-note">{{ site.data.pt.partido.nota | escape }}</p>
       {% endif %}
     </div>
+
+    <figure class="next-match-photo">
+      <img src="{{ '/assets/img/frontera-sub17-copa-plata-2026.jpg' | relative_url }}" alt="Jogadores da Sub-17 do Frontera Rivera reunidos em campo na Copa Plata 2026" width="1199" height="776" loading="lazy" decoding="async">
+      <figcaption><strong>A SUB-17 EM CAMPO</strong><span>Copa Plata 2026 · Frontera Rivera</span></figcaption>
+    </figure>
 
     <div class="match-center reveal" aria-labelledby="match-center-title">
       <div class="match-center-head"><div><p class="next-match-kicker">O FUTEBOL DO VERMELHO</p><h3 id="match-center-title">CENTRAL DA PARTIDA<span class="match-center-star" aria-hidden="true">✶</span></h3></div><small>INFORMAÇÕES DO CLUBE</small></div>
