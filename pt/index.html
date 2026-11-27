@@ -80,11 +80,9 @@ lang: pt-BR
           <h3>{{ site.data.pt.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
-      <div class="next-match-details next-match-details--compact">
+      <div class="next-match-details">
         <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DATA E HORA</span><strong>{{ site.data.pt.partido.fecha | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.pt.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
-        {% comment %}Estadio oculto temporalmente hasta confirmar.
-<div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.pt.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
-{% endcomment %}
+        <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.pt.partido.estadio | default: site.data.partido.estadio | default: "Estádio a confirmar" | escape }}</strong></div>
         <div><span class="next-match-detail-label"><span aria-hidden="true">⌖</span> LOCAL</span><strong>{{ site.data.pt.partido.lugar | default: "Lugar por confirmar" | escape }}</strong></div>
       </div>
       {% if site.data.pt.partido.nota and site.data.pt.partido.nota != "" %}
@@ -92,10 +90,11 @@ lang: pt-BR
       {% endif %}
     </div>
 
-    <figure class="next-match-photo">
+    <div class="next-match-gallery"><figure class="next-match-photo">
       <img src="{{ '/assets/img/frontera-sub17-copa-plata-2026.jpg' | relative_url }}" alt="Jogadores da Sub-17 do Frontera Rivera reunidos em campo na Copa Plata 2026" width="1199" height="776" loading="lazy" decoding="async">
       <figcaption><strong>A SUB-17 EM CAMPO</strong><span>Copa Plata 2026 · Frontera Rivera</span></figcaption>
     </figure>
+<figure class="next-match-photo"><img src="{{ '/assets/img/frontera-sub17-plantel-2026.jpg' | relative_url }}" alt="Equipe Sub-17 do Frontera Rivera reunida em campo" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>NOSSA SUB-17</strong><span>Frontera Rivera · 2026</span></figcaption></figure></div>
 
     <div class="match-center reveal" aria-labelledby="match-center-title">
       <div class="match-center-head"><div><p class="next-match-kicker">O FUTEBOL DO VERMELHO</p><h3 id="match-center-title">CENTRAL DA PARTIDA<span class="match-center-star" aria-hidden="true">✶</span></h3></div><small>INFORMAÇÕES DO CLUBE</small></div>

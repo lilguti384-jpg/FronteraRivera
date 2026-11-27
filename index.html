@@ -79,11 +79,9 @@
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
-      <div class="next-match-details next-match-details--compact">
+      <div class="next-match-details">
         <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DÍA Y HORA</span><strong>{{ site.data.partido.fecha | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
-        {% comment %}Estadio oculto temporalmente hasta confirmar.
-<div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTADIO</span><strong>{{ site.data.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
-{% endcomment %}
+        <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTADIO</span><strong>{{ site.data.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
         <div><span class="next-match-detail-label"><span aria-hidden="true">⌖</span> LUGAR</span><strong>{{ site.data.partido.lugar | default: "Lugar por confirmar" | escape }}</strong></div>
       </div>
       {% if site.data.partido.nota and site.data.partido.nota != "" %}
@@ -91,10 +89,11 @@
       {% endif %}
     </div>
 
-    <figure class="next-match-photo">
+    <div class="next-match-gallery"><figure class="next-match-photo">
       <img src="{{ '/assets/img/frontera-sub17-copa-plata-2026.jpg' | relative_url }}" alt="Jugadores de la Sub-17 de Frontera Rivera reunidos en la cancha durante la Copa Plata 2026" width="1199" height="776" loading="lazy" decoding="async">
       <figcaption><strong>LA SUB-17 EN CANCHA</strong><span>Copa Plata 2026 · Frontera Rivera</span></figcaption>
     </figure>
+<figure class="next-match-photo"><img src="{{ '/assets/img/frontera-sub17-plantel-2026.jpg' | relative_url }}" alt="Plantel Sub-17 de Frontera Rivera reunido en la cancha" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>NUESTRA SUB-17</strong><span>Frontera Rivera · 2026</span></figcaption></figure></div>
 
     <div class="match-center reveal" aria-labelledby="match-center-title">
       <div class="match-center-head"><div><p class="next-match-kicker">EL FÚTBOL DEL ROJO</p><h3 id="match-center-title">CENTRO DE PARTIDO<span class="match-center-star" aria-hidden="true">✶</span></h3></div><small>INFORMACIÓN DEL CLUB</small></div>
