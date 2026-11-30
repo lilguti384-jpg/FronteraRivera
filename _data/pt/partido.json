@@ -23,6 +23,18 @@
   "tabla": [
     {
       "posicion": 1,
+      "nombre": "Club Frontera Rivera U17",
+      "jugados": 9,
+      "ganados": 8,
+      "empatados": 0,
+      "perdidos": 1,
+      "diferencia": "+23",
+      "goles": "31:8",
+      "ultimos": "G G G G G",
+      "puntos": 24
+    },
+    {
+      "posicion": 2,
       "nombre": "Huracán del Paso de la Arena U17",
       "jugados": 8,
       "ganados": 7,
@@ -34,63 +46,51 @@
       "puntos": 22
     },
     {
-      "posicion": 2,
-      "nombre": "Club Frontera Rivera U17",
-      "jugados": 8,
-      "ganados": 7,
-      "empatados": 0,
-      "perdidos": 1,
-      "diferencia": "+18",
-      "goles": "26:8",
-      "ultimos": "P G G G G",
-      "puntos": 21
-    },
-    {
       "posicion": 3,
       "nombre": "CA Dilio Sport U17",
-      "jugados": 8,
-      "ganados": 5,
+      "jugados": 9,
+      "ganados": 6,
       "empatados": 0,
       "perdidos": 3,
-      "diferencia": "+7",
-      "goles": "22:15",
-      "ultimos": "G P G G P",
-      "puntos": 15
+      "diferencia": "+10",
+      "goles": "26:16",
+      "ultimos": "P G G P G",
+      "puntos": 18
     },
     {
       "posicion": 4,
-      "nombre": "Institución Atlética Potencia U17",
-      "jugados": 8,
-      "ganados": 3,
+      "nombre": "CA Mar de Fondo U17",
+      "jugados": 9,
+      "ganados": 4,
       "empatados": 2,
       "perdidos": 3,
-      "diferencia": "+1",
-      "goles": "20:19",
-      "ultimos": "G P P E G",
-      "puntos": 11
+      "diferencia": "0",
+      "goles": "17:17",
+      "ultimos": "P G G E G",
+      "puntos": 14
     },
     {
       "posicion": 5,
-      "nombre": "CA Mar de Fondo U17",
-      "jugados": 8,
+      "nombre": "Institución Atlética Potencia U17",
+      "jugados": 9,
       "ganados": 3,
       "empatados": 2,
-      "perdidos": 3,
-      "diferencia": "-1",
-      "goles": "15:16",
-      "ultimos": "E P G G E",
+      "perdidos": 4,
+      "diferencia": "-4",
+      "goles": "20:24",
+      "ultimos": "P P E G P",
       "puntos": 11
     },
     {
       "posicion": 6,
       "nombre": "Uruguay Montevideo U17",
-      "jugados": 8,
+      "jugados": 9,
       "ganados": 3,
       "empatados": 2,
-      "perdidos": 3,
-      "diferencia": "-4",
-      "goles": "14:18",
-      "ultimos": "G E G E G",
+      "perdidos": 4,
+      "diferencia": "-5",
+      "goles": "15:20",
+      "ultimos": "E G E G P",
       "puntos": 11
     },
     {
@@ -120,12 +120,12 @@
     {
       "posicion": 9,
       "nombre": "Montevideo Boca Juniors U17",
-      "jugados": 8,
+      "jugados": 9,
       "ganados": 0,
       "empatados": 0,
-      "perdidos": 8,
-      "diferencia": "-27",
-      "goles": "9:36",
+      "perdidos": 9,
+      "diferencia": "-30",
+      "goles": "10:40",
       "ultimos": "P P P P P",
       "puntos": 0
     }
