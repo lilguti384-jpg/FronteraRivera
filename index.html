@@ -100,13 +100,14 @@
     <div class="match-center reveal" aria-labelledby="match-center-title">
       <div class="match-center-head"><div><p class="next-match-kicker">EL FÚTBOL DEL ROJO</p><h3 id="match-center-title">CENTRO DE PARTIDO<span class="match-center-star" aria-hidden="true">✶</span></h3></div><small>INFORMACIÓN DEL CLUB</small></div>
       <div class="match-tabs" role="tablist" aria-label="Secciones del centro de partido">
-        <button id="match-tab-resultados" type="button" role="tab" aria-controls="match-panel-resultados" aria-selected="true" tabindex="0" data-match-tab="resultados">Resultados</button>
+        <button id="match-tab-tabla" type="button" role="tab" aria-controls="match-panel-tabla" aria-selected="true" tabindex="0" data-match-tab="tabla">Tabla</button>
+        <button id="match-tab-resultados" type="button" role="tab" aria-controls="match-panel-resultados" aria-selected="false" tabindex="-1" data-match-tab="resultados">Resultados</button>
         <button id="match-tab-entradas" type="button" role="tab" aria-controls="match-panel-entradas" aria-selected="false" tabindex="-1" data-match-tab="entradas">Entradas</button>
         <button id="match-tab-fixture" type="button" role="tab" aria-controls="match-panel-fixture" aria-selected="false" tabindex="-1" data-match-tab="fixture">Fixture</button>
-        <button id="match-tab-tabla" type="button" role="tab" aria-controls="match-panel-tabla" aria-selected="false" tabindex="-1" data-match-tab="tabla">Tabla</button>
+        
         <button id="match-tab-estadisticas" type="button" role="tab" aria-controls="match-panel-estadisticas" aria-selected="false" tabindex="-1" data-match-tab="estadisticas">Estadísticas</button>
       </div>
-      <div class="match-panel" id="match-panel-resultados" role="tabpanel" aria-labelledby="match-tab-resultados" data-match-panel="resultados">
+      <div class="match-panel" id="match-panel-resultados" role="tabpanel" aria-labelledby="match-tab-resultados" data-match-panel="resultados" hidden>
         {% if site.data.partido.resultado.marcador and site.data.partido.resultado.marcador != "" %}
         <div class="match-result"><div><span class="match-panel-eyebrow">ÚLTIMO RESULTADO</span><strong>Frontera Rivera vs. {{ site.data.partido.resultado.rival | escape }}</strong><small>{{ site.data.partido.resultado.fecha | escape }}</small></div><div class="match-score">{{ site.data.partido.resultado.marcador | escape }}</div></div>
         {% if site.data.partido.resultado.resumen and site.data.partido.resultado.resumen != "" %}<p class="match-panel-description">{{ site.data.partido.resultado.resumen | escape }}</p>{% endif %}
@@ -127,7 +128,7 @@
         {% endfor %}</div>
         {% else %}<div class="match-empty"><span class="match-empty-mark" aria-hidden="true">▤</span><div><strong>Fixture por confirmar</strong><p>Los próximos encuentros se publicarán cuando estén confirmados.</p></div></div>{% endif %}
       </div>
-      <div class="match-panel" id="match-panel-tabla" role="tabpanel" aria-labelledby="match-tab-tabla" data-match-panel="tabla" hidden>
+      <div class="match-panel" id="match-panel-tabla" role="tabpanel" aria-labelledby="match-tab-tabla" data-match-panel="tabla">
         {% if site.data.partido.tabla.size > 0 %}
         <div class="match-table-wrap"><table class="match-table"><caption>Copa Plata 2026 · Sub-17</caption><thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">PJ</th><th scope="col">PG</th><th scope="col">PE</th><th scope="col">PP</th><th scope="col">DG</th><th scope="col">GOLES</th><th scope="col">ÚLTIMOS 5</th><th scope="col">PTS</th></tr></thead><tbody>{% for equipo in site.data.partido.tabla %}<tr><td>{{ equipo.posicion | escape }}</td><th scope="row">{{ equipo.nombre | escape }}</th><td>{{ equipo.jugados | escape }}</td><td>{{ equipo.ganados | escape }}</td><td>{{ equipo.empatados | escape }}</td><td>{{ equipo.perdidos | escape }}</td><td>{{ equipo.diferencia | escape }}</td><td>{{ equipo.goles | escape }}</td><td>{{ equipo.ultimos | escape }}</td><td>{{ equipo.puntos | escape }}</td></tr>{% endfor %}</tbody></table></div><p class="match-panel-description">G: ganado · E: empatado · P: perdido</p>
         {% else %}<div class="match-empty"><span class="match-empty-mark" aria-hidden="true">≡</span><div><strong>Tabla por confirmar</strong><p>La clasificación se incorporará cuando haya datos oficiales.</p></div></div>{% endif %}
