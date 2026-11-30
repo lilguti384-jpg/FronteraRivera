@@ -1,22 +1,22 @@
 {
-  "titulo": "PRÓXIMA PARTIDA (SUB-17)",
+  "titulo": "ÚLTIMA PARTIDA (SUB-17)",
   "competencia": "",
   "rival": "Adversário a confirmar",
   "escudo_rival": "",
-  "fecha": "",
+  "fecha": "29/11/2026",
   "hora": "",
   "estadio": "",
   "lugar": "",
-  "nota": "Partida muito importante para o vermelho neste fim de semana, buscando se colocar na disputa pelo campeonato Clausura.",
+  "nota": "Partida encerrada. Frontera venceu o Potencia por 5 a 0.",
   "resultado": {
-    "rival": "",
-    "fecha": "",
-    "marcador": "",
-    "resumen": "Frontera vence o Huracán por 2 a 1. (MVP: Daivis Rosendo)"
+    "rival": "Potencia",
+    "fecha": "29/11/2026",
+    "marcador": "5 - 0",
+    "resumen": "Vitória do Frontera por 5 a 0 sobre o Potencia."
   },
   "entradas": {
-    "estado": "Venda de ingressos a confirmar",
-    "detalle": "Quando houver informações oficiais sobre ingressos, você encontrará tudo aqui.",
+    "estado": "Partida encerrada",
+    "detalle": "Este jogo já foi disputado.",
     "url": ""
   },
   "fixture": [],
