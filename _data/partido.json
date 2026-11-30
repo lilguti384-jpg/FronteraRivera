@@ -1,22 +1,23 @@
 {
-  "titulo": "PRÓXIMO PARTIDO (SUB 17)",
+  "titulo": "ÚLTIMO PARTIDO (SUB-17)",
   "competencia": "COPA PLATA 2026 (SUB 17)",
   "rival": "POTENCIA",
   "escudo_rival": "/assets/img/escudoinstitucionatleticapotencia.png",
-  "fecha": "DOMINGO",
+  "fecha": "29/11/2026",
   "hora": "09:00 AM",
   "estadio": "VICTOR DELLA VALLE",
   "lugar": "Montevideo",
-  "nota": "Partido muy importante para el rojo este fin de semana para perfilarse por la pelea del campeonato clausura.",
+  "nota": "Partido finalizado. Frontera le ganó a Potencia por 5 a 0.",
   "resultado": {
-    "rival": "Huracán Del Paso de la Arena",
-    "fecha": "22/11/2026",
-    "marcador": "2 - 1",
-    "resumen": "Frontera gana 2 - 1 ante Huracán. (MVP Daivis Rosendo)"
+    "rival": "Potencia",
+    "fecha": "29/11/2026",
+    "marcador": "5 - 0",
+    "resumen": "Victoria de Frontera por 5 a 0 ante Potencia."
   },
   "entradas": {
-    "estado": "Venta de entradas por confirmar",
-    "detalle": "Cuando haya información oficial de entradas, la vas a encontrar aquí."
+    "estado": "Partido finalizado",
+    "detalle": "Este encuentro ya se disputó.",
+    "url": ""
   },
   "tabla": [
     {
