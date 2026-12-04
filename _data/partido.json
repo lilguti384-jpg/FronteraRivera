@@ -2,7 +2,7 @@
   "titulo": "PRÓXIMO PARTIDO (SUB-17)",
   "competencia": "COPA PLATA 2026 · FECHA 6 CLAUSURA",
   "rival": "BOCA JUNIORS",
-  "escudo_rival": "",
+  "escudo_rival": "/assets/img/escudo-boca-montevideo.png",
   "fecha": "06/12/2026",
   "hora": "11:15",
   "estadio": "COMPLEJO LA FAMILIA",
