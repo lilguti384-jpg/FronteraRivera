@@ -70,7 +70,7 @@ lang: pt-BR
           <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
           <h3>FRONTERA</h3>
         </div>
-        <div class="next-match-versus" aria-label="Frontera 5, Potencia 0"><span style="white-space:nowrap;font-size:clamp(1.5rem,4vw,3rem)">{{ site.data.partido.resultado.marcador | escape }}</span><small>ENCERRADO</small></div>
+        <div class="next-match-versus" aria-label="Contra"><span>VS</span><small>PRÓXIMA RODADA</small></div>
         <div class="next-match-team">
           <div class="next-match-crest next-match-crest-away">
             {% if site.data.partido.escudo_rival and site.data.partido.escudo_rival != "" %}
@@ -82,17 +82,25 @@ lang: pt-BR
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
-      <div class="next-match-details">
+      <div class="next-match-details next-match-details--compact">
         <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DATA E HORA</span><strong>{{ site.data.partido.fecha | replace: 'LUNES', 'SEGUNDA-FEIRA' | replace: 'MARTES', 'TERÇA-FEIRA' | replace: 'MIÉRCOLES', 'QUARTA-FEIRA' | replace: 'JUEVES', 'QUINTA-FEIRA' | replace: 'VIERNES', 'SEXTA-FEIRA' | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
         <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.partido.estadio | default: "Estádio a confirmar" | escape }}</strong></div>
-        <div><span class="next-match-detail-label"><span aria-hidden="true">⌖</span> LOCAL</span><strong>{{ site.data.partido.lugar | default: "Lugar por confirmar" | escape }}</strong></div>
+        
       </div>
       {% if site.data.pt.partido.nota and site.data.pt.partido.nota != "" %}
         <p class="next-match-note">{{ site.data.pt.partido.nota | escape }}</p>
       {% endif %}
     </div>
 
-    <div class="next-match-gallery"><figure class="next-match-photo">
+    <details data-match-share data-text="{{ site.data.pt.partido.nota | escape }}" data-rival="{{ site.data.partido.rival | escape }}" data-fecha="{{ site.data.partido.fecha | escape }}" data-hora="{{ site.data.partido.hora | escape }}" data-estadio="{{ site.data.partido.estadio | escape }}" style="margin:20px 0">
+<summary class="button button-red" style="cursor:pointer;width:fit-content">Compartilhar ↗</summary>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px">
+<a class="button button-outline" data-match-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a class="button button-outline" data-match-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
+<button type="button" class="button button-outline" data-match-instagram disabled>Instagram</button>
+<button type="button" class="button button-outline" data-match-copy>Copiar link</button>
+</div><p role="status" aria-live="polite"></p></details>
+<div class="next-match-gallery"><figure class="next-match-photo">
       <img src="{{ '/assets/img/frontera-sub17-copa-plata-2026.jpg' | relative_url }}" alt="Jogadores da Sub-17 do Frontera Rivera reunidos em campo na Copa Plata 2026" width="1199" height="776" loading="lazy" decoding="async">
       <figcaption><strong>A SUB-17 EM CAMPO</strong><span>Copa Plata 2026 · Frontera Rivera</span></figcaption>
     </figure>
@@ -149,4 +157,4 @@ lang: pt-BR
 <section class="section-block wrap identity-zone"><div class="section-head"><div><p class="eyebrow">{{ site.data.pt.bloques_inicio.etiqueta_simbolos | escape }}</p><h2>{{ site.data.pt.bloques_inicio.titulo_simbolos | escape }}</h2></div><p class="section-lead">{{ site.data.pt.bloques_inicio.bajada_simbolos | escape }}</p></div><div class="identity-layout"><div class="shields"><figure class="mini-shield"><img src="/assets/img/escudo-historico.png?v=20261107-remaster" alt="Escudo de Frontera Rivera remasterizado" loading="lazy" decoding="async" class=""><figcaption>Frontera Rivera</figcaption></figure><figure class="mini-shield"><img src="/assets/img/escudo-renegades.png" alt="Renegades FR — escudo histórico" loading="lazy" decoding="async" class=""><figcaption>Renegades FR</figcaption></figure><figure class="mini-shield"><img src="/assets/img/escudo-rivera-chico.png" alt="Rivera Chico — escudo histórico" loading="lazy" decoding="async" class=""><figcaption>Rivera Chico</figcaption></figure></div><div class="identity-note"><div class="identity-number">1998</div><p>Um ano marcado para sempre na memória do futebol de Rivera.</p><a class="text-arrow" href="/pt/historia/">Ver a cronologia ↗</a></div></div></section>
 <section class="section-block wrap"><div class="section-head"><div><p class="eyebrow">O acervo escrito</p><h2>HISTÓRIAS PARA LER.</h2></div><p class="section-lead">O futebol também é contado em versos, lembranças e crônicas.</p></div><div class="article-cards"><a class="article-feature red" href="/pt/articulos/ascenso-1998/"><div class="article-feature-top">ACERVO / 1998 <span>↗</span></div><h3>A NOITE EM QUE RIVERA NÃO DORMIU</h3><p>O dia em que os vermelhos da Cuaró fizeram história.</p></a><a class="article-feature cream" href="/pt/articulos/la-cuaro/"><div class="article-feature-top">POESIA / ROBERTO ARAUJO <span>↗</span></div><h3>LA CUARÓ.<small>LENDA OU VERDADE?</small></h3><p>Histórias do bairro contadas com versos e humor.</p></a><a class="article-feature yellow" href="/pt/articulos/el-santo-de-rivera/"><div class="article-feature-top">MEMÓRIA / FACUNDO <span>↗</span></div><h3>O SANTO DE RIVERA</h3><p>O Padre Silva, os sinos e uma história comovente.</p></a></div></section>
 <section class="section-block wrap"><div class="section-head"><div><p class="eyebrow">{{ site.data.pt.bloques_inicio.etiqueta_fotos | escape }}</p><h2>{{ site.data.pt.bloques_inicio.titulo_fotos | escape }}</h2></div><p class="section-lead">{{ site.data.pt.bloques_inicio.bajada_fotos | escape }}</p></div><div class="home-gallery">{% for foto in site.data.pt.portada_galeria %}<figure><img src="{{ foto.imagen | relative_url }}" alt="{{ foto.alt | default: foto.titulo | escape }}" loading="lazy" decoding="async"><figcaption>{{ foto.titulo | escape }}</figcaption></figure>{% endfor %}</div><a class="button button-red" href="/pt/galeria/">Ver toda a galeria <span>↗</span></a></section>
-<section class="section-block wrap music-teaser"><div><p class="eyebrow">{{ site.data.pt.bloques_inicio.etiqueta_musica | escape }}</p><h2>{{ site.data.pt.bloques_inicio.titulo_musica | escape | newline_to_br }}</h2><p>{{ site.data.pt.bloques_inicio.bajada_musica | escape }}</p><a class="button button-red" href="/pt/musica/">Ouça as músicas ↗</a></div><img src="{{ site.data.sitio.mascota | relative_url }}" alt="El Diablito, mascota de Frontera Rivera" loading="lazy" decoding="async" class=""></section></main>{% include pie.html %}<script src="/assets/app.js?v=pt-20261109" defer></script></body></html>
+<section class="section-block wrap music-teaser"><div><p class="eyebrow">{{ site.data.pt.bloques_inicio.etiqueta_musica | escape }}</p><h2>{{ site.data.pt.bloques_inicio.titulo_musica | escape | newline_to_br }}</h2><p>{{ site.data.pt.bloques_inicio.bajada_musica | escape }}</p><a class="button button-red" href="/pt/musica/">Ouça as músicas ↗</a></div><img src="{{ site.data.sitio.mascota | relative_url }}" alt="El Diablito, mascota de Frontera Rivera" loading="lazy" decoding="async" class=""></section></main>{% include pie.html %}<script src="/assets/app.js?v=pt-20261109" defer></script><script src="/assets/partido-share.js?v=20261204" defer></script></body></html>
