@@ -1,5 +1,5 @@
 {
-  "titulo": "PRÓXIMA PARTIDA (SUB-17)",
+  "titulo": "ÚLTIMA PARTIDA (SUB-17)",
   "competencia": "COPA PLATA 2026 · FECHA 6 CLAUSURA",
   "rival": "BOCA JUNIORS",
   "escudo_rival": "",
@@ -7,16 +7,16 @@
   "hora": "11:15",
   "estadio": "COMPLEJO LA FAMILIA",
   "lugar": "",
-  "nota": "Frontera enfrenta o Montevideo Boca Juniors no domingo, 6 de dezembro, às 11h15, no Complejo La Familia.",
+  "nota": "Partida encerrada. Frontera venceu o Montevideo Boca Juniors por 7 a 0.",
   "resultado": {
-    "rival": "Potencia",
-    "fecha": "29/11/2026",
-    "marcador": "5 - 0",
-    "resumen": "Vitória do Frontera por 5 a 0 sobre o Potencia."
+    "rival": "Montevideo Boca Juniors",
+    "fecha": "06/12/2026",
+    "marcador": "7 - 0",
+    "resumen": "Vitória do Frontera por 7 a 0 sobre o Montevideo Boca Juniors."
   },
   "entradas": {
-    "estado": "Ingressos a confirmar",
-    "detalle": "Informações de ingressos ainda não confirmadas.",
+    "estado": "Partida encerrada",
+    "detalle": "Este jogo já foi disputado.",
     "url": ""
   },
   "fixture": [],
