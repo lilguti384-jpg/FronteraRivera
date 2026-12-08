@@ -1,52 +1,52 @@
 [
   {
     "id": "001",
-    "image": "/assets/img/identidad/001.webp",
+    "image": "/assets/img/001.png",
     "description": ""
   },
   {
     "id": "002",
-    "image": "/assets/img/identidad/002.webp",
+    "image": "/assets/img/002.png",
     "description": ""
   },
   {
     "id": "003",
-    "image": "/assets/img/identidad/003.webp",
+    "image": "/assets/img/003.png",
     "description": ""
   },
   {
     "id": "004",
-    "image": "/assets/img/identidad/004.webp",
+    "image": "/assets/img/004.png",
     "description": ""
   },
   {
     "id": "005",
-    "image": "/assets/img/identidad/005.webp",
+    "image": "/assets/img/005.png",
     "description": ""
   },
   {
     "id": "006",
-    "image": "/assets/img/identidad/006.webp",
+    "image": "/assets/img/006.png",
     "description": ""
   },
   {
     "id": "007",
-    "image": "/assets/img/identidad/007.webp",
+    "image": "/assets/img/007.png",
     "description": ""
   },
   {
     "id": "008",
-    "image": "/assets/img/identidad/008.webp",
+    "image": "/assets/img/008-1.png",
     "description": ""
   },
   {
     "id": "009",
-    "image": "/assets/img/identidad/009.webp",
+    "image": "/assets/img/009.png",
     "description": ""
   },
   {
     "id": "010",
-    "image": "/assets/img/identidad/010.webp",
+    "image": "/assets/img/escudo-principal.png",
     "description": ""
   }
 ]
