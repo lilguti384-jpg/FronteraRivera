@@ -412,3 +412,10 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .match-center-collapsible[open] .match-center-chevron{transform:rotate(225deg)}
 .match-center-collapsible:not([open]) .match-center-close,.match-center-collapsible[open] .match-center-open{display:none}
 @media(max-width:680px){.match-center-collapsible > summary{gap:8px}.match-center-toggle{padding:10px;font-size:.7rem}.match-center-collapsible > summary h3{font-size:clamp(1.1rem,4.5vw,1.7rem)}.match-center-collapsible:not([open]) > summary{padding-bottom:20px}}
+
+/* Estampillas retro de camiseta histórica en portada */
+.retro-shirt-stamp{display:block;object-fit:contain;pointer-events:none;user-select:none}
+.intro-grid .retro-shirt-stamp{width:clamp(100px,15vw,180px);height:auto;aspect-ratio:4/5;margin:8px 0 0 auto;transform:rotate(-8deg)}
+.retro-discover .retro-shirt-stamp{width:clamp(80px,11vw,140px);height:auto;aspect-ratio:4/5;flex:0 0 auto;transform:rotate(8deg);align-self:center}
+.retro-discover .section-head{align-items:center}
+@media(max-width:680px){.intro-grid .retro-shirt-stamp{width:105px;margin:4px 8px 0 auto}.retro-discover .retro-shirt-stamp{width:82px;margin:0 8px 6px auto}.retro-discover .section-head{display:flex;flex-wrap:wrap;gap:8px}.retro-discover .section-head>div{flex:1 1 65%;min-width:0}.retro-discover .section-lead{flex:1 1 100%;margin-top:0;order:3}}
