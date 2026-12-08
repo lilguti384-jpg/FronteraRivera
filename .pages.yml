@@ -1538,6 +1538,52 @@ content:
             label: "Valor"
             type: string
 
+  - name: escudos_historicos
+    label: "Identidad · Escudos históricos"
+    type: file
+    path: _data/escudos.json
+    format: json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: "Número de escudo (no modificar)"
+        type: string
+        required: true
+      - name: image
+        label: Imagen
+        type: image
+        required: true
+        options:
+          media: fotos
+      - name: description
+        label: Descripción breve
+        type: text
+
+  - name: pt_escudos_historicos
+    label: "Português · Escudos históricos"
+    type: file
+    path: _data/pt/escudos.json
+    format: json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: id
+        label: "Número de escudo (no modificar)"
+        type: string
+        required: true
+      - name: image
+        label: Imagen
+        type: image
+        required: true
+        options:
+          media: fotos
+      - name: description
+        label: Descripción breve
+        type: text
+
 settings:
   commit:
     templates:
