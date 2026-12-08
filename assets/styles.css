@@ -395,3 +395,8 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .identity-zone .identity-number{font-size:1.6rem;margin:0}
 .identity-zone .identity-note p{margin:0;flex:1;min-width:140px}
 @media(max-width:680px){.identity-zone .shields-history{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.identity-zone .shields-history .mini-shield{padding:8px 5px}.identity-zone .shields-history .mini-shield img{height:74px;max-width:88px}.identity-zone .shields-history .mini-shield figcaption{font-size:.68rem}}
+
+/* Identidad: ampliar el dibujo sin modificar las dimensiones de las tarjetas. */
+.identity-zone .shields-history .mini-shield img{transform:scale(1.35);transform-origin:center}
+.identity-zone .shields-history .mini-shield{overflow:hidden}
+.identity-zone .shields-history .mini-shield figcaption{position:relative;margin-top:5px}
