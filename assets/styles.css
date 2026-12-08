@@ -400,3 +400,15 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .identity-zone .shields-history .mini-shield img{transform:scale(1.35);transform-origin:center}
 .identity-zone .shields-history .mini-shield{overflow:hidden}
 .identity-zone .shields-history .mini-shield figcaption{position:relative;margin-top:5px}
+
+/* Centro de partido desplegable */
+.match-center-collapsible > summary{cursor:pointer;list-style:none;align-items:center}
+.match-center-collapsible > summary::-webkit-details-marker{display:none}
+.match-center-collapsible > summary:focus-visible{outline:3px solid var(--red);outline-offset:-4px}
+.match-center-collapsible:not([open]) > summary{padding-bottom:24px}
+.match-center-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;padding:10px 14px;border:1px solid var(--line);border-radius:5px;font-size:.8rem;font-weight:800;color:var(--ink)}
+.match-center-toggle:hover{border-color:var(--red)}
+.match-center-chevron{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.match-center-collapsible[open] .match-center-chevron{transform:rotate(225deg)}
+.match-center-collapsible:not([open]) .match-center-close,.match-center-collapsible[open] .match-center-open{display:none}
+@media(max-width:680px){.match-center-collapsible > summary{gap:8px}.match-center-toggle{padding:10px;font-size:.7rem}.match-center-collapsible > summary h3{font-size:clamp(1.1rem,4.5vw,1.7rem)}.match-center-collapsible:not([open]) > summary{padding-bottom:20px}}
