@@ -15,24 +15,24 @@
     "description": "Escudo restaurado a partir de registros fotográficos da época."
   },
   {
-    "id": "004",
-    "image": "/assets/img/004.png",
-    "description": "Emblema de uso histórico em determinados contextos."
-  },
-  {
     "id": "005",
     "image": "/assets/img/005.png",
     "description": "Escudo do Frontera Rivera Chico, instituição surgida da fusão do Club Atlético Fronteras com o Club Social Rivera Chico."
   },
   {
-    "id": "006",
-    "image": "/assets/img/006.png",
-    "description": "Escudo oficial correspondente à fase do clube na Primeira Divisão, cujo uso se prolongou por vários anos."
+    "id": "004",
+    "image": "/assets/img/004.png",
+    "description": "Emblema de uso histórico em determinados contextos."
   },
   {
     "id": "007",
     "image": "/assets/img/007.png",
     "description": "Variante não oficial do escudo, documentada em publicações jornalísticas da época."
+  },
+  {
+    "id": "006",
+    "image": "/assets/img/006.png",
+    "description": "Escudo oficial correspondente à fase do clube na Primeira Divisão, cujo uso se prolongou por vários anos."
   },
   {
     "id": "008",
