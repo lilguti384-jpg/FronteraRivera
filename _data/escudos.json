@@ -10,11 +10,6 @@
     "description": "Reconstrucción gráfica de carácter aproximado, basada en registros fotográficos antiguos."
   },
   {
-    "id": "004",
-    "image": "/assets/img/004.png",
-    "description": "Emblema de uso histórico en determinados ámbitos."
-  },
-  {
     "id": "003",
     "image": "/assets/img/003.png",
     "description": "Escudo restaurado a partir de registros fotográficos de época."
@@ -23,6 +18,11 @@
     "id": "005",
     "image": "/assets/img/005.png",
     "description": "Escudo de Frontera Rivera Chico, institución surgida de la fusión del Club Atlético Fronteras y el Club Social Rivera Chico."
+  },
+  {
+    "id": "004",
+    "image": "/assets/img/004.png",
+    "description": "Emblema de uso histórico en determinados ámbitos."
   },
   {
     "id": "007",
