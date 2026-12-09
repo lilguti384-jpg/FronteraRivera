@@ -6,15 +6,18 @@
   },
   {
     "name": "Nenito Araujo",
-    "slug": "nenito-araujo"
+    "slug": "nenito-araujo",
+    "image": "/assets/img/abuelo.jpg"
   },
   {
     "name": "Enrique “Groncho” Souza",
-    "slug": "el-groncho"
+    "slug": "el-groncho",
+    "image": "/assets/img/images-7.jpg"
   },
   {
     "name": "Chito de Mello",
-    "slug": "chito-de-mello"
+    "slug": "chito-de-mello",
+    "image": "/assets/img/chito-de-mello-700w.jpg"
   },
   {
     "name": "José Sandín Alvez",
