@@ -418,4 +418,4 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .intro-grid .retro-shirt-stamp{width:clamp(200px,30vw,360px);height:auto;aspect-ratio:4/5;margin:8px 0 0 auto;transform:rotate(-8deg)}
 .retro-discover .retro-shirt-stamp{width:clamp(160px,22vw,280px);height:auto;aspect-ratio:4/5;flex:0 0 auto;transform:rotate(8deg);align-self:center}
 .retro-discover .section-head{align-items:center}
-@media(max-width:680px){.intro-grid .retro-shirt-stamp{width:105px;margin:4px 8px 0 auto}.retro-discover .retro-shirt-stamp{width:82px;margin:0 8px 6px auto}.retro-discover .section-head{display:flex;flex-wrap:wrap;gap:8px}.retro-discover .section-head>div{flex:1 1 65%;min-width:0}.retro-discover .section-lead{flex:1 1 100%;margin-top:0;order:3}}
+@media(max-width:680px){.intro-grid .retro-shirt-stamp{width:140px;margin:4px 8px 0 auto}.retro-discover .retro-shirt-stamp{width:110px;margin:0 8px 6px auto}.retro-discover .section-head{display:flex;flex-wrap:wrap;gap:8px}.retro-discover .section-head>div{flex:1 1 65%;min-width:0}.retro-discover .section-lead{flex:1 1 100%;margin-top:0;order:3}}
