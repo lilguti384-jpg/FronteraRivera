@@ -66,19 +66,19 @@
     <div class="next-match-board reveal">
       <div class="next-match-duel">
         <div class="next-match-team">
-          <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
-          <h3>FRONTERA</h3>
-        </div>
-        <div class="next-match-versus" aria-label="Frontera 7, Boca Juniors 0"><span style="white-space:nowrap;font-size:clamp(1.5rem,4vw,3rem)">{{ site.data.partido.resultado.marcador | escape }}</span><small>FINALIZADO</small></div>
-        <div class="next-match-team">
           <div class="next-match-crest next-match-crest-away">
             {% if site.data.partido.escudo_rival and site.data.partido.escudo_rival != "" %}
-              <img src="{{ site.data.partido.escudo_rival | relative_url }}" alt="Escudo de {{ site.data.partido.rival | escape }}" loading="lazy" width="108" height="122">
+              <img src="{{ site.data.partido.escudo_rival | relative_url }}" style="width:82%;height:82%" alt="Escudo de {{ site.data.partido.rival | escape }}" loading="lazy" width="108" height="122">
             {% else %}
               <svg viewBox="0 0 112 128" width="94" height="108" aria-label="Escudo gris del rival por confirmar" role="img"><path d="M56 5C76 23 94 24 105 24V73c0 25-21 39-49 51C28 112 7 98 7 73V24C18 24 36 23 56 5Z" fill="#c4c3c0" stroke="#868582" stroke-width="5"/><path d="M56 18C71 31 86 34 94 34v39c0 18-16 29-38 39-22-10-38-21-38-39V34c8 0 23-3 38-16Z" fill="#e3e1dc"/><text x="56" y="82" text-anchor="middle" font-size="53" font-weight="700" fill="#898782">?</text></svg>
             {% endif %}
           </div>
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
+        </div>
+        <div class="next-match-versus"><span>VS</span><small>PRÓXIMA FECHA</small></div>
+        <div class="next-match-team">
+          <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
+          <h3>FRONTERA</h3>
         </div>
       </div>
       <div class="next-match-details next-match-details--compact">
