@@ -1,5 +1,5 @@
 {
-  "titulo": "PRÓXIMA PARTIDA (SUB-17)",
+  "titulo": "ÚLTIMA PARTIDA (SUB-17)",
   "competencia": "COPA PLATA 2026",
   "rival": "URUGUAY MONTEVIDEO",
   "escudo_rival": "/assets/img/escudo-uruguay-montevideo.webp",
@@ -7,26 +7,19 @@
   "hora": "15:00",
   "estadio": "COMPLEJO LA FAMILIA",
   "lugar": "",
-  "nota": "O Frontera enfrenta o Uruguay Montevideo no sábado, 12 de dezembro, às 15h, no Complejo La Familia.",
+  "nota": "O Frontera venceu o Uruguay Montevideo por 4 a 2 no Complejo La Familia.",
   "resultado": {
-    "rival": "Montevideo Boca Juniors",
-    "fecha": "06/12/2026",
-    "marcador": "7 - 0",
-    "resumen": "Vitória do Frontera por 7 a 0 sobre o Montevideo Boca Juniors."
+    "rival": "Uruguay Montevideo",
+    "fecha": "12/12/2026",
+    "marcador": "4 - 2",
+    "resumen": "O Frontera venceu o Uruguay Montevideo por 4 a 2 no Complejo La Familia."
   },
   "entradas": {
-    "estado": "Ingressos a confirmar",
-    "detalle": "Ainda não há informações sobre os ingressos.",
+    "estado": "Partida encerrada",
+    "detalle": "Esta partida já foi disputada.",
     "url": ""
   },
-  "fixture": [
-    {
-      "rival": "Uruguay Montevideo",
-      "fecha": "12/12/2026",
-      "hora": "15:00",
-      "estadio": "Complejo La Familia"
-    }
-  ],
+  "fixture": [],
   "tabla": [
     {
       "posicion": 1,

@@ -67,6 +67,11 @@ lang: pt-BR
     <div class="next-match-board reveal">
       <div class="next-match-duel">
         <div class="next-match-team">
+          <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
+          <h3>FRONTERA</h3>
+        </div>
+        <div class="next-match-versus"><span style="white-space:nowrap;font-size:clamp(1.4rem,4vw,3rem)">{{ site.data.partido.resultado.marcador | escape }}</span><small>ENCERRADO</small></div>
+        <div class="next-match-team">
           <div class="next-match-crest next-match-crest-away">
             {% if site.data.partido.escudo_rival and site.data.partido.escudo_rival != "" %}
               <img src="{{ site.data.partido.escudo_rival | relative_url }}" style="width:82%;height:82%" alt="Escudo de {{ site.data.partido.rival | escape }}" loading="lazy" width="108" height="122">
@@ -75,11 +80,6 @@ lang: pt-BR
             {% endif %}
           </div>
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
-        </div>
-        <div class="next-match-versus"><span>VS</span><small>PRÓXIMA RODADA</small></div>
-        <div class="next-match-team">
-          <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
-          <h3>FRONTERA</h3>
         </div>
       </div>
       <div class="next-match-details next-match-details--compact">
