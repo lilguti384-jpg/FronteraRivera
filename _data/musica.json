@@ -22,5 +22,11 @@
     "artist": "Chito de Mello",
     "description": "Canción del popular artista Chito de Mello, símbolo de nuestra frontera, dedicada a la hinchada de Frontera.",
     "audio": "/assets/audio/hino-prainshada.mp3"
+  },
+  {
+    "title": "Cosas de gente de la Cuaró",
+    "artist": "Chito de Mello",
+    "description": "Canción del cantor popular Chito de Mello, que nombra personajes y tradiciones del barrio.",
+    "audio": "/assets/audio/cosas-de-gente-de-la-cuaro-milongon-chito-de-mello-1-online-audio-converter-com-1.mp3"
   }
 ]
