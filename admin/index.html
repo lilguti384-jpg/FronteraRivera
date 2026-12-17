@@ -1,56 +1,104 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración · Frontera Rivera</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#291d18;font:16px/1.45 system-ui}header{background:#a60f16;color:white;border-bottom:5px solid #fec10e}nav,main{max-width:970px;margin:auto;padding:20px}nav,section,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{font: bold 23px Georgia}a{color:#9c1015;font-weight:650}nav a{color:white}h1{font: bold clamp(30px,6vw,46px) Georgia;margin:16px 0}button,select,.link{cursor:pointer;background:white;border:1px solid #d8d1c6;border-radius:10px;padding:12px;color:inherit;font:600 15px system-ui;text-decoration:none}button:hover,.link:hover{border-color:#ae1014}.primary{background:#b31016;color:white;border-color:transparent}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.grid button{text-align:left;padding:20px;font: bold 22px Georgia}.grid small,small{display:block;color:#70645c;font:14px/1.5 system-ui;margin-top:7px}.grid button:first-child{background:#ffca30;color:#321e14}.grid button:first-child small{color:#523222}details,article{background:white;padding:16px;border:1px solid #e1dbd1;border-radius:12px;margin:12px 0}summary{cursor:pointer;font-weight:bold;padding:6px}label{display:block;font-weight:600;margin:15px 0}input,textarea{font:16px system-ui;border:1px solid #cdc6bc;border-radius:8px;width:100%;padding:11px;margin-top:5px}input[type=checkbox]{width:auto}input[type=color]{height:50px}footer{position:sticky;bottom:0;background:#f5f2eb;padding:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}dialog{max-width:min(94%,580px);border:0;border-radius:16px}dialog::backdrop{background:#21140fb0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f2eb;padding:10px}body{overflow-wrap:anywhere}
-</style>
+.grid .link{display:flex;align-items:center}.grid [hidden]{display:none}h2{font: bold 25px Georgia;margin:30px 0 10px;border-left:5px solid #b31016;padding-left:12px}img{display:block;max-height:155px;max-width:100%;margin:8px 0}button,.link{margin:3px}footer{border-top:1px solid #ccc}textarea{min-height:120px}#preview{white-space:pre-wrap} @media(max-width:530px){main{padding:13px}.grid{grid-template-columns:1fr 1fr;gap:5px}.grid button,.grid .link{padding:12px;font-size:17px;min-width:0}footer{gap:4px}footer small{width:100%}}</style>
 <header><nav><strong>Frontera Rivera</strong><a href="/" target="_blank">Ver sitio ↗</a></nav></header>
 <main><section><button id="home">Inicio del panel</button><select aria-label="Idioma del contenido" id="lang"><option value="">Español</option><option value="pt/">Português</option></select></section><div id="app"></div></main>
-<dialog id="review"><button onclick="this.parentNode.close()">Cerrar</button><h2>Revisá los cambios</h2><div id="changes"></div><p>Copiá el archivo y abrí GitHub con tu cuenta. Seleccioná todo el contenido del editor, pegá y confirmá con “Commit changes”. Si otra persona editó mientras tanto, volvé a cargar antes de pegar.</p><textarea readonly aria-label="Archivo completo" id="out" rows="4"></textarea><section><button class="primary" id="copy">1. Copiar archivo</button><a class="link" id="edit" target="_blank" rel="noopener">2. Abrir GitHub ↗</a></section></dialog>
+<dialog id="review"><button onclick="this.parentNode.close()">Cerrar</button><h2>Revisá los cambios</h2><div id="changes"></div><p id="instructions">Copiá el archivo y abrí GitHub con tu cuenta. Seleccioná todo el contenido del editor, pegá y confirmá con “Commit changes”. Si otra persona editó mientras tanto, volvé a cargar antes de pegar.</p><textarea readonly aria-label="Archivo completo" id="out" rows="4"></textarea><section><button class="primary" id="copy">1. Copiar archivo</button><a class="link" id="edit" target="_blank" rel="noopener">2. Abrir GitHub ↗</a></section></dialog>
 <script>
 const $=id=>document.getElementById(id),app=$('app'),repo='lilguti384-jpg/FronteraRivera',git='https://github.com/'+repo,menu={partido:['Partidos','Marcador, rival y tabla'],inicio:['Portada','Titular, foto y créditos'],galeria:['Galería','Fotos y descripciones'],homenajes:['Homenajes','Personas e historias'],musica:['Música','Canciones y audios'],videos:['Videos','Enlaces y títulos'],cronologia:['Cronología','Historia del club'],frases:['Frases','Textos destacados'],tema:['Diseño','Colores y tipografías'],sitio:['Datos del sitio','Configuración general'],bloques_inicio:['Bloques de inicio','Secciones de portada'],textos_paginas:['Textos internos','Páginas del club']};
 let ticket=0;
 function el(p,t,s,c){let n=document.createElement(t);p.append(n);if(s!=null)n.textContent=s;if(c)n.className=c;return n}
 function btn(p,s,f,c){let b=el(p,'button',s,c);b.type='button';b.onclick=f;return b}
+Object.assign(menu,{escudos:['Escudos','Evolución y fotografías'],historia_texto:['Historia del club','Relato y subtítulo'],portada_galeria:['Portada de galería','Carrusel y créditos'],camiseta_2027:['Camiseta 2027','Presentación y fotos']})
+const groups={'Inicio':['inicio','bloques_inicio','frases'],'Publicaciones':['noticia','comunicado','textos_paginas'],'Fútbol':['partido','agenda','plantel'],'Historia':['historia_texto','cronologia','escudos','camiseta_2027','homenajes'],'Multimedia':['galeria','portada_galeria','musica','videos'],'Apariencia':['tema'],'Estadísticas':[],'Configuración':['sitio','sponsors','stock']};
+const local={agenda:['Calendario',{fecha:'',hora:'',categoria:'',rival:'',estadio:''}],plantel:['Plantel',{categoria:'',nombre:'',posicion:'',numero:''}],sponsors:['Patrocinadores',{nombre:'',web:''}],stock:['Inventario',{producto:'',talle:'',cantidad:0,precio:0}]};
+function link(p,title,url){let a=el(p,'a',title+' ↗','link');a.href=url;a.target='_blank';a.rel='noopener';return a}
 function dashboard(){
-ticket++;app.replaceChildren();el(app,'h1','¿Qué querés editar?');
-let grid=el(app,'div',null,'grid');
-Object.entries(menu).forEach(([k,[title,desc]],i)=>{if(i===8){el(app,'h2','Opciones avanzadas');grid=el(app,'div',null,'grid')}
-let b=btn(grid,title,()=>load(k));el(b,'small',desc+(['tema','sitio'].includes(k)?' · ambos idiomas':''))});
-let a=el(app,'article');el(a,'b','Noticias, comunicados y archivos');el(a,'p','Usá Pages CMS para crear publicaciones y subir fotos o audios.');let l=el(a,'a','Abrir Pages CMS ↗');l.href='https://app.pagescms.org/';l.target='_blank';scrollTo(0,0)}
+ticket++;app.replaceChildren();el(app,'h1','Panel del club');
+let search=el(app,'input');search.placeholder='Buscar herramientas…';search.type='search';search.setAttribute('aria-label','Buscar herramientas');
+let parts=[];
+for(let [group,items] of Object.entries(groups)){
+let section=el(app,'div');parts.push(section);el(section,'h2',group);
+let grid=el(section,'div',null,'grid');
+for(let k of items){
+let [title,desc]=local[k]?[local[k][0],'Solo en este dispositivo']:menu[k]||[k==='noticia'?'Nuevo artículo':'Nuevo comunicado','Redactar y revisar'];
+let b=btn(grid,title,()=>load(k));el(b,'small',k==='sitio'?'SEO, redes y contacto · ambos idiomas':desc+(k==='tema'?' · ambos idiomas':''))}
+if(group==='Estadísticas'){link(grid,'Tráfico de GitHub',git+'/graphs/traffic');link(grid,'Estado de publicación',git+'/actions');el(section,'small','El tráfico corresponde al repositorio. Las visitas de la web requieren conectar analítica.')}
+if(group==='Configuración'){link(grid,'Permisos de GitHub',git+'/settings/access');link(grid,'Historial',git+'/commits/main/')}
+if(group==='Publicaciones')link(grid,'Editar en Pages CMS','https://app.pagescms.org/')
+if(group==='Multimedia'){link(grid,'Subir fotos',git+'/upload/main/assets/img');link(grid,'Subir audios',git+'/upload/main/assets/audio')}
+}
+let norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+search.oninput=()=>parts.forEach(p=>{let any=false;for(let b of p.querySelectorAll('.grid>*')){b.hidden=!norm(p.firstChild.textContent+' '+b.textContent).includes(norm(search.value));any||=!b.hidden}p.hidden=!any});
+scrollTo(0,0)}
+function card(r){
+let c=document.createElement('canvas');c.width=1080;c.height=1350;let ctx=c.getContext('2d');ctx.fillStyle='#ad0e15';ctx.fillRect(0,0,1080,1350);ctx.textAlign='center';
+for(let [t,y,size,color] of [['RIVERA   /   URUGUAY',140,36,'#fec10e'],['FRONTERA',450,144,'#fffaf1'],[r.marcador,760,245,'#fec10e'],[r.rival.toUpperCase(),935,88,'#fffaf1'],[r.fecha,1210,48,'#fec10e']]){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(t,540,y,950)}
+let a=document.createElement('a');a.href=c.toDataURL();a.download='frontera-resultado.png';a.click()}
 $('home').onclick=$('lang').onchange=dashboard;
-async function read(path){let r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+path+'?ref=main',{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json();return {sha:j.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content),x=>x.charCodeAt(0))))}}
+async function read(path,ref='main'){let r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+path+'?ref='+ref,{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json();return {sha:j.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content),x=>x.charCodeAt(0))))}}
 const nameOf=k=>({linea1:'Primera línea',linea2:'Segunda línea',credito:'Crédito',introduccion:'Introducción',kicker:'Texto superior',titulo:'Título',font_head:'Fuente de títulos',font_body:'Fuente de texto',color_cream:'Fondo crema',color_red:'Rojo',color_yellow:'Amarillo'}[k]||k.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase()));
 async function load(k){
-let id=++ticket,path='_data/'+(['tema','sitio'].includes(k)?'':$('lang').value)+k+'.json',key='fr-draft:'+path;
+let post=['noticia','comunicado'].includes(k),offline=local[k],id=++ticket,path='_data/'+(['tema','sitio'].includes(k)?'':$('lang').value)+k+'.json',folder=k==='noticia'?'_posts':'_comunicados'+($('lang').value?'_pt':''),key='fr-draft:'+path;
 app.textContent='Cargando…';scrollTo(0,0);
 try{
-let {sha,data}=await read(path);if(id!==ticket)return;
+let {sha,data}=post?{sha:'new',data:{title:'',date:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Montevideo'}),description:'',author:k==='noticia'?'':'Comisión Directiva',image:'',body:'',published:false}}:offline?{sha:'local',data:[]}:await read(path);if(id!==ticket)return;
 let draft=JSON.parse(localStorage.getItem(key)||'null'),obj=draft?.sha===sha?draft.data:structuredClone(data);
-app.replaceChildren();el(app,'h1',menu[k][0]);el(app,'small',path+' · Los borradores quedan en este dispositivo.');
+app.replaceChildren();el(app,'h1',(offline||menu[k]||[k==='noticia'?'Nuevo artículo':'Nuevo comunicado'])[0]);el(app,'small',(offline?'Lista privada del navegador · sin sincronización':post?folder:path)+' · Los borradores quedan en este dispositivo.');
 if(draft&&draft.sha!==sha){el(app,'p','Cambió la versión de GitHub. Se muestra la actual. Copiá tu borrador anterior antes de editar.');el(app,'textarea',JSON.stringify(draft.data))}
 let form=el(app,'form');form.onsubmit=e=>e.preventDefault();
 let foot=el(app,'footer'),status=el(foot,'small',draft?.sha===sha?'Borrador recuperado':'Sin cambios');
 function save(){try{localStorage.setItem(key,JSON.stringify({sha,data:obj}));status.textContent='Borrador local guardado'}catch{status.textContent='No se pudo guardar localmente'}}
+if(!offline&&!post)link(app,'Historial de esta sección',git+'/commits/main/'+path);
+if(k==='partido'){
+btn(app,'Descargar placa del resultado',()=>card(obj.resultado));
+btn(app,'Calcular tabla',()=>{if(!confirm('¿Recalcular partidos jugados y puntos con 3 por victoria y 1 por empate? Se ordenará por puntos y diferencia. Revisá sanciones y desempates.'))return;
+for(let t of obj.tabla){t.jugados=t.ganados+t.empatados+t.perdidos;t.puntos=t.ganados*3+t.empatados}
+obj.tabla.sort((a,b)=>b.puntos-a.puntos||Number(b.diferencia)-Number(a.diferencia)).forEach((t,i)=>t.posicion=i+1);save();draw()})}
+app.append(form);app.append(foot);
+if(!offline&&!post)btn(app,'Recuperar versión anterior',async()=>{try{
+let r=await fetch('https://api.github.com/repos/'+repo+'/commits?path='+encodeURIComponent(path)+'&per_page=10');if(!r.ok)throw Error();
+let list=await r.json();if(id!==ticket)return;
+let panel=el(app,'article');el(panel,'b','Cargar como borrador');for(let commit of list)btn(panel,new Date(commit.commit.author.date).toLocaleDateString('es-UY')+' · '+commit.commit.message.slice(0,60),async()=>{try{let old=await read(path,commit.sha);if(id===ticket&&confirm('¿Reemplazar tu borrador por esta versión?')){obj=old.data;save();draw();panel.remove();scrollTo(0,0)}}catch{alert('No se pudo recuperar esta versión.')}})
+}catch{alert('No se pudo consultar el historial.')}})
 function fields(p,v){
+if(Array.isArray(v)){
+let sample=offline?offline[1]:v[0]||(v===obj?data[0]:null);
+if(sample!=null)btn(p,'+ Agregar',()=>{v.push(structuredClone(sample));save();draw();if(v===obj){let last=form.querySelector('details:last-of-type');if(last){last.open=true;last.scrollIntoView()}}});
+if(!offline&&sample!=null)el(p,'small','Se copia el primer registro como modelo. Cambiá sus datos y su identificador.')}
+
 Object.entries(v).forEach(([key,x])=>{
-let title=Array.isArray(v)?(Number(key)+1)+'. '+(x?.nombre||x?.equipo||x?.titulo||'Elemento'):nameOf(key);
+let title=Array.isArray(v)?(Number(key)+1)+'. '+(x?.nombre||x?.equipo||x?.titulo||x?.title||x?.producto||x?.rival||x?.id||'Elemento'):nameOf(key);
 if(x===null)return;
 if(typeof x==='object'){let d=el(p,'details');el(d,'summary',title);d.open=key==='resultado';fields(d,x);
 if(Array.isArray(x)&&x.length)btn(d,'Duplicar último elemento',()=>{x.push(structuredClone(x.at(-1)));save();draw()});
+if(Array.isArray(v))for(let delta of [-1,1]){let j=Number(key)+delta;if(j>=0&&j<v.length)btn(d,delta<0?'↑ Subir':'↓ Bajar',()=>{[v[j],v[key]]=[v[key],v[j]];save();draw()})}
 if(Array.isArray(v))btn(d,'Eliminar elemento',()=>{if(confirm('¿Eliminar del borrador?')){v.splice(+key,1);save();draw()}});return}
-let label=el(p,'label',title),n=el(label,typeof x==='string'&&(x.length>65||x.includes('\n'))?'textarea':'input');
+let label=el(p,'label',({body:'Texto',published:'Publicar en la web',date:'Fecha',author:'Firma',image:'Imagen · ruta',title:'Título',description:'Descripción'})[key]||title),n=el(label,typeof x==='string'&&(key==='body'||x.length>65||x.includes('\n'))?'textarea':'input');
 if(typeof x==='boolean'){n.type='checkbox';n.checked=x}else{if(typeof x==='number'){n.type='number';n.step='any';n.required=true}else if(/^#[a-f0-9]{6}$/i.test(x))n.type='color';n.value=x;n.rows=4}
+if(key==='date'&&post)n.type='date';
+if(post&&['date','title','body'].includes(key))n.required=true;
+if(typeof x==='string'&&/^\/assets\/.*\.(webp|png|jpe?g)$/i.test(x)){let img=el(p,'img');img.src=x;img.alt='Imagen actual';img.loading='lazy'}
+if(key==='body')for(let token of ['**','_'])btn(p,token==='**'?'Negrita':'Cursiva',()=>{n.setRangeText(token+(n.value.slice(n.selectionStart,n.selectionEnd)||'texto')+token,n.selectionStart,n.selectionEnd,'end');n.oninput();n.focus()});
 n.oninput=()=>{v[key]=typeof x==='number'?Number(n.value):typeof x==='boolean'?n.checked:n.value;save()}
 })}
 function draw(){form.replaceChildren();fields(form,obj)}draw();
 btn(foot,'Descartar',()=>{if(confirm('¿Borrar este borrador?')){localStorage.removeItem(key);load(k)}});
+if(offline){btn(foot,'Exportar lista',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)]));a.download=k+'.json';a.click()});return}
 btn(foot,'Revisar cambios',async()=>{
 if(!form.reportValidity())return;
-try{if((await read(path)).sha!==sha)return alert('GitHub cambió. Recargá la sección para comparar.')}catch{return alert('No se pudo verificar GitHub. Reintentá.')}
+try{if(!post&&(await read(path)).sha!==sha)return alert('GitHub cambió. Recargá la sección para comparar.')}catch{return alert('No se pudo verificar GitHub. Reintentá.')}
 if(id!==ticket)return;
-let keys=Object.keys(obj).filter(a=>JSON.stringify(data[a])!==JSON.stringify(obj[a]));
+if(Array.isArray(obj)&&obj.some((e,i)=>e?.id&&obj.findIndex(a=>a.id===e.id)!==i))return alert('Hay identificadores repetidos. Revisá los elementos agregados.');let keys=[...new Set([...Object.keys(data),...Object.keys(obj)])].filter(a=>JSON.stringify(data[a])!==JSON.stringify(obj[a]));
 if(!keys.length)return alert('Todavía no hay cambios.');
-$('changes').replaceChildren();keys.forEach(a=>{el($('changes'),'b',nameOf(a));el($('changes'),'pre',JSON.stringify(obj[a],null,2))});
-$('out').value=JSON.stringify(obj,null,2)+'\n';$('edit').href=git+'/edit/main/'+path;$('copy').textContent='1. Copiar archivo';$('review').showModal()
+$('changes').replaceChildren();keys.forEach(a=>{el($('changes'),'b',nameOf(a));el($('changes'),'pre',JSON.stringify(obj[a],null,2)??'Eliminado')});
+$('out').value=JSON.stringify(obj,null,2)+'\n';$('edit').href=git+'/edit/main/'+path;$('instructions').textContent='Copiá el archivo, abrí GitHub, reemplazá todo el texto del editor y confirmá con Commit changes. Revisá las diferencias antes de confirmar.';
+if(post){let {body,...meta}=obj;let slug=obj.title.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'frontera';
+$('out').value='---\n'+Object.entries(meta).map(([k,v])=>k+': '+JSON.stringify(v)).join('\n')+'\n---\n\n'+body+'\n';
+$('edit').href=git+'/new/main/'+folder+'?filename='+encodeURIComponent(obj.date+'-'+slug+'.md');
+$('instructions').textContent='Copiá el archivo y pegalo en el editor nuevo de GitHub. Confirmá con Commit changes. El repositorio es público incluso si dejás desmarcada la publicación.'}
+$('copy').textContent='1. Copiar archivo';$('review').showModal()
 },'primary')
 }catch{app.textContent='No se pudo abrir esta sección. Revisá la conexión o usá Pages CMS. ';btn(app,'Reintentar',()=>load(k))}
 }
