@@ -2,7 +2,7 @@ name: Traducir al portugués
 on:
   push:
     branches: [main]
-    paths: ['_data/*.json', '_comunicados/*.md', '_posts/*.md']
+    paths: ['_tools/idiomas.json', '.github/workflows/traducir.yml', '_data/*.json', '_comunicados/*.md', '_posts/*.md']
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,6 +26,7 @@ jobs:
         run: |
           pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           pip install transformers==4.53.3 sentencepiece pyyaml
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then python -c "from _tools.traducir import trans; print(trans('El equipo juega mañana.'))"; fi
           python _tools/traducir.py
       - name: Guardar traducciones
         env:
