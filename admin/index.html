@@ -25,7 +25,7 @@ for(let k of items){
 let [title,desc]=local[k]?[local[k][0],'Solo en este dispositivo']:menu[k]||[k==='noticia'?'Nuevo artículo':'Nuevo comunicado','Redactar y revisar'];
 let b=btn(grid,title,()=>load(k));el(b,'small',k==='sitio'?'SEO, redes y contacto · ambos idiomas':desc+(k==='tema'?' · ambos idiomas':''))}
 if(group==='Estadísticas'){link(grid,'Tráfico de GitHub',git+'/graphs/traffic');link(grid,'Estado de publicación',git+'/actions');el(section,'small','El tráfico corresponde al repositorio. Las visitas de la web requieren conectar analítica.')}
-if(group==='Configuración'){link(grid,'Permisos de GitHub',git+'/settings/access');link(grid,'Historial',git+'/commits/main/')}
+if(group==='Configuración'){link(grid,'Traducciones ES → PT',git+'/actions/workflows/traducir.yml');link(grid,'Glosario y bloqueos',git+'/edit/main/_tools/idiomas.json');el(section,'small','La traducción se inicia al guardar en GitHub. Para proteger una sección, agregá su nombre sin extensión en bloqueados, por ejemplo ["inicio"]. Para pausar, cambiá activo a false.');link(grid,'Permisos de GitHub',git+'/settings/access');link(grid,'Historial',git+'/commits/main/')}
 if(group==='Publicaciones')link(grid,'Editar en Pages CMS','https://app.pagescms.org/')
 if(group==='Multimedia'){link(grid,'Subir fotos',git+'/upload/main/assets/img');link(grid,'Subir audios',git+'/upload/main/assets/audio')}
 }
