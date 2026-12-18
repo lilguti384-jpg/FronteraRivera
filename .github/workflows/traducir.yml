@@ -1,0 +1,41 @@
+name: Traducir al portugués
+on:
+  push:
+    branches: [main]
+    paths: ['_data/*.json', '_comunicados/*.md', '_posts/*.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: traduccion-pt
+  cancel-in-progress: false
+jobs:
+  traducir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Traducir cambios
+        run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.53.3 sentencepiece pyyaml
+          python _tools/traducir.py
+      - name: Guardar traducciones
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'Frontera Traducciones'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- _data/pt _tools/estado.json
+          for dir in _comunicados_pt pt/articulos; do if test -d "$dir"; then git add -- "$dir"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualizar versión portuguesa"
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
