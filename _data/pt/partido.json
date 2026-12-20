@@ -1,18 +1,18 @@
 {
   "titulo": "ÚLTIMA PARTIDA (SUB-17)",
   "competencia": "COPA PLATA 2026",
-  "rival": "URUGUAY MONTEVIDEO",
-  "escudo_rival": "/assets/img/escudo-uruguay-montevideo.webp",
-  "fecha": "12/12/2026",
-  "hora": "15:00",
+  "rival": "EL TANQUE SISLEY",
+  "escudo_rival": "/assets/img/escudo-tanque-sisley.webp",
+  "fecha": "19/12/2026",
+  "hora": "11:00",
   "estadio": "COMPLEJO LA FAMILIA",
   "lugar": "",
-  "nota": "O Frontera venceu o Uruguay Montevideo por 4 a 2 no Complejo La Familia.",
+  "nota": "O Frontera empatou por 0 a 0 com o El Tanque Sisley no Complejo La Familia, pela 8ª rodada da Copa Plata.",
   "resultado": {
-    "rival": "Uruguay Montevideo",
-    "fecha": "12/12/2026",
-    "marcador": "4 - 2",
-    "resumen": "O Frontera venceu o Uruguay Montevideo por 4 a 2 no Complejo La Familia."
+    "rival": "El Tanque Sisley",
+    "fecha": "19/12/2026",
+    "marcador": "0 - 0",
+    "resumen": "O Frontera empatou por 0 a 0 com o El Tanque Sisley no Complejo La Familia, pela 8ª rodada da Copa Plata."
   },
   "entradas": {
     "estado": "Partida encerrada",
@@ -36,14 +36,14 @@
     {
       "posicion": 2,
       "nombre": "Frontera Rivera",
-      "jugados": 6,
+      "jugados": 7,
       "ganados": 5,
-      "empatados": 0,
+      "empatados": 1,
       "perdidos": 1,
       "diferencia": "+17",
       "goles": "—",
       "ultimos": "—",
-      "puntos": 15
+      "puntos": 16
     },
     {
       "posicion": 3,
@@ -71,15 +71,15 @@
     },
     {
       "posicion": 5,
-      "nombre": "Tanque Sisley",
-      "jugados": 6,
+      "nombre": "El Tanque Sisley",
+      "jugados": 7,
       "ganados": 3,
-      "empatados": 0,
+      "empatados": 1,
       "perdidos": 3,
       "diferencia": "+2",
       "goles": "—",
       "ultimos": "—",
-      "puntos": 9
+      "puntos": 10
     },
     {
       "posicion": 6,
@@ -118,5 +118,6 @@
       "puntos": 3
     }
   ],
-  "estadisticas": []
+  "estadisticas": [],
+  "tabla_nota": "Atualização parcial de 19/12/2026: inclui o empate entre Frontera e El Tanque Sisley; faltam confirmar os demais resultados."
 }

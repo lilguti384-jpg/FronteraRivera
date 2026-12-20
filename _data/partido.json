@@ -1,18 +1,18 @@
 {
   "titulo": "ÚLTIMO PARTIDO (SUB-17)",
   "competencia": "COPA PLATA 2026",
-  "rival": "URUGUAY MONTEVIDEO",
-  "escudo_rival": "/assets/img/escudo-uruguay-montevideo.webp",
-  "fecha": "12/12/2026",
-  "hora": "15:00",
+  "rival": "EL TANQUE SISLEY",
+  "escudo_rival": "/assets/img/escudo-tanque-sisley.webp",
+  "fecha": "19/12/2026",
+  "hora": "11:00",
   "estadio": "COMPLEJO LA FAMILIA",
   "lugar": "",
-  "nota": "Frontera le ganó 4 a 2 a Uruguay Montevideo en el Complejo La Familia.",
+  "nota": "Frontera empató 0 a 0 con El Tanque Sisley en el Complejo La Familia, por la fecha 8 de la Copa Plata.",
   "resultado": {
-    "rival": "Uruguay Montevideo",
-    "fecha": "12/12/2026",
-    "marcador": "4 - 2",
-    "resumen": "Frontera le ganó 4 a 2 a Uruguay Montevideo en el Complejo La Familia."
+    "rival": "El Tanque Sisley",
+    "fecha": "19/12/2026",
+    "marcador": "0 - 0",
+    "resumen": "Frontera empató 0 a 0 con El Tanque Sisley en el Complejo La Familia, por la fecha 8 de la Copa Plata."
   },
   "entradas": {
     "estado": "Partido finalizado",
@@ -35,14 +35,14 @@
     {
       "posicion": 2,
       "nombre": "Frontera Rivera",
-      "jugados": 6,
+      "jugados": 7,
       "ganados": 5,
-      "empatados": 0,
+      "empatados": 1,
       "perdidos": 1,
       "diferencia": "+17",
       "goles": "—",
       "ultimos": "—",
-      "puntos": 15
+      "puntos": 16
     },
     {
       "posicion": 3,
@@ -70,15 +70,15 @@
     },
     {
       "posicion": 5,
-      "nombre": "Tanque Sisley",
-      "jugados": 6,
+      "nombre": "El Tanque Sisley",
+      "jugados": 7,
       "ganados": 3,
-      "empatados": 0,
+      "empatados": 1,
       "perdidos": 3,
       "diferencia": "+2",
       "goles": "—",
       "ultimos": "—",
-      "puntos": 9
+      "puntos": 10
     },
     {
       "posicion": 6,
@@ -117,5 +117,6 @@
       "puntos": 3
     }
   ],
-  "fixture": []
+  "fixture": [],
+  "tabla_nota": "Actualización parcial del 19/12/2026: incluye el empate entre Frontera y El Tanque Sisley; resta confirmar los demás resultados."
 }
