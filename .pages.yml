@@ -883,8 +883,11 @@ content:
           - name: estadio
             label: "Estadio"
             type: string
+      - name: tabla_nota
+        label: "Aviso de la tabla del Clausura (opcional)"
+        type: text
       - name: tabla
-        label: "Tabla de posiciones"
+        label: "Tabla de posiciones del Clausura"
         type: object
         list:
           collapsible:
@@ -936,6 +939,54 @@ content:
             label: "Valor"
             type: string
 
+
+
+  - name: tabla_anual
+    label: "Sub-17 · Tabla anual (ES y PT)"
+    type: file
+    path: _data/tabla_anual.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: fecha
+        label: "Fecha de actualización"
+        type: string
+      - name: fuente
+        label: "Fuente de la clasificación"
+        type: string
+      - name: equipos
+        label: "Equipos"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nombre}"
+        fields:
+          - name: posicion
+            label: "Posición"
+            type: number
+          - name: nombre
+            label: "Nombre del equipo"
+            type: string
+          - name: jugados
+            label: "Partidos jugados"
+            type: number
+          - name: ganados
+            label: "Partidos ganados"
+            type: number
+          - name: empatados
+            label: "Partidos empatados"
+            type: number
+          - name: perdidos
+            label: "Partidos perdidos"
+            type: number
+          - name: diferencia
+            label: "Diferencia de goles"
+            type: string
+          - name: puntos
+            label: "Puntos"
+            type: number
 
   # Contenidos editables para el sitio en portugués
   - name: pt_inicio
@@ -1485,8 +1536,11 @@ content:
           - name: estadio
             label: "Estadio"
             type: string
+      - name: tabla_nota
+        label: "Aviso de la tabla del Clausura (opcional)"
+        type: text
       - name: tabla
-        label: "Tabla de posiciones"
+        label: "Tabla de posiciones del Clausura"
         type: object
         list:
           collapsible:
