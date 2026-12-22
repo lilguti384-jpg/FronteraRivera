@@ -439,3 +439,25 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 .retro-gallery-head .retro-shirt-stamp{width:130px;margin-left:auto}
 .retro-gallery-head .section-lead{flex:1 1 100%;order:3;margin-top:0}
 }
+
+/* Encuesta de los escudos históricos */
+.identity-zone .shields-history .mini-shield{position:relative}
+.identity-zone .crest-number{position:absolute;top:6px;left:6px;z-index:2;display:grid;place-items:center;min-width:23px;height:23px;padding-inline:3px;background:var(--red);color:#fff;border-radius:4px;font-family:var(--font-body);font-size:.72rem;font-weight:900;line-height:1}
+.identity-zone .mini-shield figcaption{position:relative}
+.crest-poll{padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:5px;background:var(--paper);box-shadow:var(--shadow)}
+.crest-poll .eyebrow{margin:0 0 8px}
+.crest-poll h3{margin:0 0 10px;font-family:var(--font-head);font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.12}
+.crest-poll p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.crest-poll-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.crest-poll-choice{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--cream);color:var(--ink);font-family:var(--font-body);font-weight:900;gap:7px;overflow:hidden;transition:border-color .18s}
+.crest-poll-choice:not(:disabled):hover{border-color:var(--red);color:var(--red)}
+.crest-poll-choice:disabled{opacity:1;cursor:default}
+.crest-poll-choice[data-voted="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.crest-poll-track{position:absolute;inset:0 auto 0 0;z-index:-1;background:var(--yellow);opacity:.32;pointer-events:none}
+.crest-poll-result{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.crest-poll-choice[data-voted="true"] .crest-poll-track{background:var(--red);opacity:.19}
+.crest-poll-choice[hidden],.crest-poll-result[hidden]{display:none}
+.crest-poll .crest-poll-status{margin:14px 0 0;font-size:.84rem;min-height:1.25em}
+body.dark .crest-poll-choice:not(:disabled):hover{color:var(--yellow);border-color:var(--yellow)}
+body.dark .crest-poll-choice[data-voted="true"]{border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
+@media(max-width:680px){.identity-zone .crest-number{top:4px;left:4px;min-width:18px;height:18px;font-size:.63rem}.crest-poll-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.crest-poll-choice{padding:7px 3px;font-size:.9rem;gap:5px}.crest-poll-result{font-size:.76rem}}
