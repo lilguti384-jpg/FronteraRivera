@@ -398,6 +398,8 @@ html:lang(pt) .hero-copy h1 { font-size: clamp(2rem, 14cqi, 5.2rem); }
 
 /* Identidad: ampliar el dibujo sin modificar las dimensiones de las tarjetas. */
 .identity-zone .shields-history .mini-shield img{transform:scale(1.35);transform-origin:center}
+/* El escudo del pin ocupa casi todo su lienzo, sin el margen de los demás. */
+.identity-zone .shields-history .mini-shield img[src*="/Escudo13.png"]{transform:scale(.70)}
 .identity-zone .shields-history .mini-shield{overflow:hidden}
 .identity-zone .shields-history .mini-shield figcaption{position:relative;margin-top:5px}
 
