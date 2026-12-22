@@ -1,4 +1,7 @@
 {
-  "base": "7ca482a81b1aece966817d22f2f11144ad141ff2",
-  "docs": {}
+  "base": "badcd9dd88dc3023331cd0f2ac21b37f0b0fdce2",
+  "docs": {},
+  "json": {
+    "_data/pt/escudos.json": "788605b35acc5c14ede88fa5ef4a8c8dfc710864e0234764e411f798d699674c"
+  }
 }
