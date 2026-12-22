@@ -20,6 +20,11 @@
     "description": "Escudo de Frontera Rivera Chico, institución surgida de la fusión del Club Atlético Fronteras y el Club Social Rivera Chico."
   },
   {
+    "id": "011",
+    "image": "/assets/img/Escudo13.png",
+    "description": "El escudo más antiguo encontrado de Frontera Rivera, en pins de la época."
+  },
+  {
     "id": "004",
     "image": "/assets/img/004.png",
     "description": "Emblema de uso histórico en determinados ámbitos."
@@ -48,10 +53,5 @@
     "id": "010",
     "image": "/assets/img/010.png",
     "description": "Escudo oficial vigente de la institución."
-  },
-  {
-    "id": "011",
-    "image": "/assets/img/Escudo13.png",
-    "description": "El escudo más antiguo encontrado de Frontera Rivera, en pins de la época."
   }
 ]
