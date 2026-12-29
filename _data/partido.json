@@ -1,18 +1,18 @@
 {
   "titulo": "ÚLTIMO PARTIDO (SUB-17)",
-  "competencia": "COPA PLATA 2026",
+  "competencia": "COPA NEXORA PLATA 2026",
   "rival": "HURACÁN FC",
   "escudo_rival": "/assets/img/escudo-huracan-fc.png",
   "fecha": "26/12/2026",
   "hora": "17:00",
   "estadio": "",
   "lugar": "",
-  "nota": "Frontera venció 3 a 2 a Huracán FC y se consagró campeón de la Tabla Anual de la Copa Plata Sub-17.",
+  "nota": "Frontera venció 3 a 2 a Huracán FC y se consagró campeón de la Tabla Anual de la Copa Nexora Plata Sub-17.",
   "resultado": {
     "rival": "Huracán FC",
     "fecha": "26/12/2026",
     "marcador": "3 - 2",
-    "resumen": "Frontera venció 3 a 2 a Huracán FC y se consagró campeón de la Tabla Anual de la Copa Plata Sub-17."
+    "resumen": "Frontera venció 3 a 2 a Huracán FC y se consagró campeón de la Tabla Anual de la Copa Nexora Plata Sub-17."
   },
   "entradas": {
     "estado": "Partido finalizado",
