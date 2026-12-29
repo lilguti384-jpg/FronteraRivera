@@ -1,0 +1,21 @@
+<div class="annual-win">
+  <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 13H5q0 20 17 20m26-20h11q0 20-17 20M32 38v10m-10 4q10 0 10-9 0 9 10 9v5H22Z"/>
+    <path fill="currentColor" d="M15 7h34c0 20-6 31-17 31S15 27 15 7Z"/>
+    <path fill="#880910" stroke="none" d="m32 12 2.6 6.1 6.7.6-5.1 4.4 1.5 6.5-5.7-3.5-5.7 3.5 1.5-6.5-5.1-4.4 6.7-.6Z"/>
+  </svg>
+  <div>
+    <span>FRONTERA SUB-17</span>
+    <strong>{% if page.lang == 'pt-BR' %}CAMPEÃO DA CLASSIFICAÇÃO ANUAL{% else %}¡CAMPEÓN DE LA TABLA ANUAL!{% endif %}</strong>
+    <small>COPA PLATA · 2026</small>
+  </div>
+</div>
+<style>
+.annual-win{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,24px);background:linear-gradient(115deg,#810812,#bd1016 52%,#850913);border-block:4px solid #fec10e;text-align:center;color:#fec10e;padding:20px 12px}
+.annual-win svg{flex:none;width:clamp(36px,6vw,62px);height:auto}
+.annual-win strong{display:block;color:#fff5df;font:700 clamp(1.25rem,3.4vw,2.6rem)/1.08 var(--font-head);margin:5px auto;text-wrap:balance}
+.annual-win span,.annual-win small{display:block;font:900 clamp(.72rem,1.35vw,.95rem)/1.3 var(--font-body);letter-spacing:.16em}
+.annual-win small{font-size:.7rem}
+@media(max-width:600px){.annual-win{flex-direction:column;gap:5px;padding:13px 10px}.annual-win strong{max-width:19ch}}
+</style>
+<script defer src="/assets/festejo-sub17.js"></script>

@@ -64,6 +64,7 @@
 
 
     <div class="next-match-board reveal">
+      {% if site.data.partido.fecha == '26/12/2026' and site.data.partido.rival == 'HURACÁN FC' %}{% include campeon-sub17.html %}{% endif %}
       <div class="next-match-duel">
         <div class="next-match-team">
           <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
