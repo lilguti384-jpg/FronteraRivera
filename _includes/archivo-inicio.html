@@ -1,0 +1,78 @@
+{% assign br = false %}
+{% if page.lang == 'pt-BR' %}{% assign br = true %}{% endif %}
+{% assign news = site.comunicados | where: 'published', true | sort: 'date' | reverse %}
+<section class="wrap section-block fr-stream" aria-labelledby="archivo-titulo" hidden>
+  <div class="section-head">
+    <div><p class="eyebrow">Frontera Rivera</p><h2 id="archivo-titulo">{% if br %}ACERVO DO CLUBE{% else %}ARCHIVO DEL CLUB{% endif %}</h2></div>
+    <a class="fr-skip" href="#fr-end">{% if br %}Ir ao rodapé{% else %}Ir al pie de página{% endif %} ↓</a>
+  </div>
+  <div hidden data-stock>
+    {% for item in news %}
+      {% assign doc = item %}
+      {% if br %}
+        {% assign filename = item.path | split: '/' | last %}
+        {% for candidate in site.comunicados_pt %}
+          {% assign other = candidate.path | split: '/' | last %}
+          {% if candidate.published and other == filename %}{% assign doc = candidate %}{% break %}{% endif %}
+        {% endfor %}
+      {% endif %}
+      <a class="fr-entry fr-news" href="{{ doc.url | relative_url }}">
+        <span>Comunicado · {{ doc.date | date: '%d/%m/%Y' }}</span>
+        <h3>{{ doc.title | escape }}</h3><p>{{ doc.description | escape }}</p>
+        <strong>{% if br %}Ler comunicado{% else %}Leer comunicado{% endif %} ↗</strong>
+      </a>
+    {% endfor %}
+    {% for original in site.posts %}
+      {% assign doc = original %}
+      {% if br %}
+        {% assign filename = original.path | split: '/' | last %}
+        {% assign translated = site.pages | where: 'origen_es', filename | first %}
+        {% if translated %}{% assign doc = translated %}{% endif %}
+      {% endif %}
+      <a class="fr-entry fr-post" href="{{ doc.url | relative_url }}">
+        <span>{{ doc.author | default: 'Frontera Rivera' | escape }}</span>
+        <h3>{{ doc.title | escape }}</h3><p>{{ doc.description | escape }}</p>
+        <strong>{% if br %}Ler artigo{% else %}Leer artículo{% endif %} ↗</strong>
+      </a>
+    {% endfor %}
+    {% for original in site.data.galeria %}
+      {% assign pic = original %}
+      {% if br %}
+        {% assign translated = site.data.pt.galeria | where: 'image', original.image | first %}
+        {% if translated %}{% assign pic = translated %}{% endif %}
+      {% endif %}
+      <button type="button" class="fr-entry fr-photo" data-lightbox="{{ original.image | relative_url | escape }}" data-caption="{{ pic.title | escape }} — {{ pic.description | escape }}">
+        <img loading="lazy" decoding="async" alt="{{ pic.description | escape }}">
+        <strong>{{ pic.title | escape }} ↗</strong>
+      </button>
+    {% endfor %}
+  </div>
+  <div class="fr-grid" id="fr-cards"></div>
+  <div class="fr-controls">
+    <button type="button" class="button button-red" aria-controls="fr-cards">{% if br %}Ver mais{% else %}Ver más{% endif %} ↓</button>
+    <span role="status"></span>
+    <a href="#cabecera">{% if br %}Voltar ao topo{% else %}Volver arriba{% endif %} ↑</a>
+  </div>
+  <div id="fr-end" tabindex="-1"></div>
+  <dialog id="lightbox" class="lightbox"><button type="button" id="closeLightbox" aria-label="{% if br %}Fechar{% else %}Cerrar{% endif %}">×</button><img alt=""><p></p></dialog>
+</section>
+<style>
+.fr-stream[hidden],.fr-controls button[hidden]{display:none}
+.fr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fr-entry{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-editorial,12px);padding:24px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.fr-news{border-top:6px solid var(--red)}
+.fr-post{border-top:6px solid var(--yellow)}
+.fr-entry span,.fr-entry strong,.fr-controls,.fr-skip{font-weight:800;font-size:.92rem}
+.fr-entry h3{font:700 clamp(1.35rem,2vw,1.8rem)/1.12 var(--font-head);margin:20px 0 12px}
+.fr-entry p{line-height:1.45;margin:0 0 24px}
+.fr-entry strong{margin-top:auto}
+.fr-photo{padding:0}
+.fr-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;flex:1 0 auto;min-height:0}
+.fr-photo strong{padding:18px}
+.fr-entry:hover,.fr-entry:focus-visible{border-color:var(--red);box-shadow:var(--shadow)}
+.fr-controls{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.fr-controls a,.fr-skip{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:950px){.fr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.fr-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<script defer src="/assets/archivo-inicio.js?v=1"></script>
