@@ -45,6 +45,14 @@
     }
   }
   root.hidden=false;
+  root.querySelector('a[href="#top"]').addEventListener('click',event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+    document.querySelector('#cabecera .brand')?.focus({preventScroll:true});
+    window.scrollTo({top:0,left:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    if(observer && count<queue.length)observer.observe(more);
+  });
   more.addEventListener('click',()=>append(true));
   root.querySelector('.fr-skip').addEventListener('click',()=>{
     observer?.disconnect();

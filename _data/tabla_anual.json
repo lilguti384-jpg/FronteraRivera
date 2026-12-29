@@ -1,25 +1,25 @@
 {
-  "fecha": "20/12/2026",
-  "fuente": "Nexora MG",
+  "fecha": "",
+  "fuente": "Nexora MG · Copa Plata",
   "equipos": [
     {
       "posicion": 1,
-      "nombre": "Huracán FC",
-      "jugados": 15,
-      "ganados": 12,
+      "nombre": "Frontera Rivera",
+      "jugados": 16,
+      "ganados": 13,
       "empatados": 1,
       "perdidos": 2,
-      "diferencia": "+47",
-      "puntos": 37
+      "diferencia": "+36",
+      "puntos": 40
     },
     {
       "posicion": 2,
-      "nombre": "Frontera Rivera",
-      "jugados": 15,
+      "nombre": "Huracán FC",
+      "jugados": 16,
       "ganados": 12,
       "empatados": 1,
-      "perdidos": 2,
-      "diferencia": "+35",
+      "perdidos": 3,
+      "diferencia": "+46",
       "puntos": 37
     },
     {

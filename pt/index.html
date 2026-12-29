@@ -82,11 +82,12 @@ lang: pt-BR
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
+      {% if site.data.partido.fecha != "" or site.data.partido.estadio != "" %}
       <div class="next-match-details next-match-details--compact">
-        <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DATA E HORA</span><strong>{{ site.data.partido.fecha | replace: 'LUNES', 'SEGUNDA-FEIRA' | replace: 'MARTES', 'TERÇA-FEIRA' | replace: 'MIÉRCOLES', 'QUARTA-FEIRA' | replace: 'JUEVES', 'QUINTA-FEIRA' | replace: 'VIERNES', 'SEXTA-FEIRA' | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
-        <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.partido.estadio | default: "Estádio a confirmar" | escape }}</strong></div>
-        
+        {% if site.data.partido.fecha != "" %}<div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DATA{% if site.data.partido.hora != "" %} E HORA{% endif %}</span><strong>{{ site.data.partido.fecha | replace: 'LUNES', 'SEGUNDA-FEIRA' | replace: 'MARTES', 'TERÇA-FEIRA' | replace: 'MIÉRCOLES', 'QUARTA-FEIRA' | replace: 'JUEVES', 'QUINTA-FEIRA' | replace: 'VIERNES', 'SEXTA-FEIRA' | default: "Fecha por confirmar" | escape }}</strong>{% if site.data.partido.hora != "" %}<small>{{ site.data.partido.hora | escape }}</small>{% endif %}</div>{% endif %}
+        {% if site.data.partido.estadio != "" %}<div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTÁDIO</span><strong>{{ site.data.partido.estadio | default: "Estádio a confirmar" | escape }}</strong></div>{% endif %}
       </div>
+      {% endif %}
       {% if site.data.pt.partido.nota and site.data.pt.partido.nota != "" %}
         <p class="next-match-note">{{ site.data.pt.partido.nota | escape }}</p>
       {% endif %}
@@ -146,7 +147,7 @@ lang: pt-BR
             <tbody>{% for equipo in site.data.tabla_anual.equipos %}<tr{% if equipo.nombre == 'Frontera Rivera' %} style="font-weight:800;background:color-mix(in srgb,var(--yellow) 14%,var(--paper))"{% endif %}><td>{{ equipo.posicion | escape }}</td><th scope="row">{{ equipo.nombre | escape }}</th><td>{{ equipo.jugados | escape }}</td><td>{{ equipo.ganados | escape }}</td><td>{{ equipo.empatados | escape }}</td><td>{{ equipo.perdidos | escape }}</td><td>{{ equipo.diferencia | escape }}</td><td>{{ equipo.puntos | escape }}</td></tr>{% endfor %}</tbody>
           </table>
         </div>
-        <p class="match-panel-description" style="margin-bottom:30px">Fonte: {{ site.data.tabla_anual.fuente | escape }} · Atualização: {{ site.data.tabla_anual.fecha | escape }}</p>
+        <p class="match-panel-description" style="margin-bottom:30px">Fonte: {{ site.data.tabla_anual.fuente | escape }}{% if site.data.tabla_anual.fecha != "" %} · Atualização: {{ site.data.tabla_anual.fecha | escape }}{% endif %} · Classificação parcial. Demais resultados pendentes.</p>
         {% endif %}
         {% if site.data.partido.tabla.size > 0 %}
         <div class="match-table-wrap"><table class="match-table"><caption style="text-align:left;font-weight:800;padding-bottom:10px">Copa Plata 2026 · Sub-17 · Clausura{% if site.data.pt.partido.tabla_nota %} · Classificação parcial{% else %} (classificação publicada){% endif %}</caption><thead><tr><th scope="col">POS.</th><th scope="col">TIME</th><th scope="col">PJ</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">SG</th><th scope="col">GOLS</th><th scope="col">ÚLTIMOS 5</th><th scope="col">PTS</th></tr></thead><tbody>{% for equipo in site.data.partido.tabla %}<tr><td>{{ equipo.posicion | escape }}</td><th scope="row">{{ equipo.nombre | escape }}</th><td>{{ equipo.jugados | escape }}</td><td>{{ equipo.ganados | escape }}</td><td>{{ equipo.empatados | escape }}</td><td>{{ equipo.perdidos | escape }}</td><td>{{ equipo.diferencia | escape }}</td><td>{{ equipo.goles | escape }}</td><td>{{ equipo.ultimos | replace: 'G', 'V' | replace: 'P', 'D' | escape }}</td><td>{{ equipo.puntos | escape }}</td></tr>{% endfor %}</tbody></table></div><p class="match-panel-description">V: vitória · E: empate · D: derrota</p>{% if site.data.pt.partido.tabla_nota %}<p class="match-panel-description">{{ site.data.pt.partido.tabla_nota | escape }}</p>{% endif %}

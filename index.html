@@ -81,11 +81,12 @@
           <h3>{{ site.data.partido.rival | default: "Rival por confirmar" | escape }}</h3>
         </div>
       </div>
+      {% if site.data.partido.fecha != "" or site.data.partido.estadio != "" %}
       <div class="next-match-details next-match-details--compact">
-        <div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DÍA Y HORA</span><strong>{{ site.data.partido.fecha | default: "Fecha por confirmar" | escape }}</strong><small>{{ site.data.partido.hora | default: "Hora por confirmar" | escape }}</small></div>
-        <div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTADIO</span><strong>{{ site.data.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>
-        
+        {% if site.data.partido.fecha != "" %}<div><span class="next-match-detail-label"><span aria-hidden="true">◷</span> DÍA{% if site.data.partido.hora != "" %} Y HORA{% endif %}</span><strong>{{ site.data.partido.fecha | default: "Fecha por confirmar" | escape }}</strong>{% if site.data.partido.hora != "" %}<small>{{ site.data.partido.hora | escape }}</small>{% endif %}</div>{% endif %}
+        {% if site.data.partido.estadio != "" %}<div><span class="next-match-detail-label"><span aria-hidden="true">⌂</span> ESTADIO</span><strong>{{ site.data.partido.estadio | default: "Estadio por confirmar" | escape }}</strong></div>{% endif %}
       </div>
+      {% endif %}
       {% if site.data.partido.nota and site.data.partido.nota != "" %}
         <p class="next-match-note">{{ site.data.partido.nota | escape }}</p>
       {% endif %}
@@ -145,7 +146,7 @@
             <tbody>{% for equipo in site.data.tabla_anual.equipos %}<tr{% if equipo.nombre == 'Frontera Rivera' %} style="font-weight:800;background:color-mix(in srgb,var(--yellow) 14%,var(--paper))"{% endif %}><td>{{ equipo.posicion | escape }}</td><th scope="row">{{ equipo.nombre | escape }}</th><td>{{ equipo.jugados | escape }}</td><td>{{ equipo.ganados | escape }}</td><td>{{ equipo.empatados | escape }}</td><td>{{ equipo.perdidos | escape }}</td><td>{{ equipo.diferencia | escape }}</td><td>{{ equipo.puntos | escape }}</td></tr>{% endfor %}</tbody>
           </table>
         </div>
-        <p class="match-panel-description" style="margin-bottom:30px">Fuente: {{ site.data.tabla_anual.fuente | escape }} · Actualización: {{ site.data.tabla_anual.fecha | escape }}</p>
+        <p class="match-panel-description" style="margin-bottom:30px">Fuente: {{ site.data.tabla_anual.fuente | escape }}{% if site.data.tabla_anual.fecha != "" %} · Actualización: {{ site.data.tabla_anual.fecha | escape }}{% endif %} · Tabla parcial. Faltan los demás resultados.</p>
         {% endif %}
         {% if site.data.partido.tabla.size > 0 %}
         <div class="match-table-wrap"><table class="match-table"><caption style="text-align:left;font-weight:800;padding-bottom:10px">Copa Plata 2026 · Sub-17 · Clausura{% if site.data.partido.tabla_nota %} · Clasificación parcial{% else %} (clasificación publicada){% endif %}</caption><thead><tr><th scope="col">POS.</th><th scope="col">EQUIPO</th><th scope="col">PJ</th><th scope="col">PG</th><th scope="col">PE</th><th scope="col">PP</th><th scope="col">DG</th><th scope="col">GOLES</th><th scope="col">ÚLTIMOS 5</th><th scope="col">PTS</th></tr></thead><tbody>{% for equipo in site.data.partido.tabla %}<tr><td>{{ equipo.posicion | escape }}</td><th scope="row">{{ equipo.nombre | escape }}</th><td>{{ equipo.jugados | escape }}</td><td>{{ equipo.ganados | escape }}</td><td>{{ equipo.empatados | escape }}</td><td>{{ equipo.perdidos | escape }}</td><td>{{ equipo.diferencia | escape }}</td><td>{{ equipo.goles | escape }}</td><td>{{ equipo.ultimos | escape }}</td><td>{{ equipo.puntos | escape }}</td></tr>{% endfor %}</tbody></table></div><p class="match-panel-description">G: ganado · E: empatado · P: perdido</p>{% if site.data.partido.tabla_nota %}<p class="match-panel-description">{{ site.data.partido.tabla_nota | escape }}</p>{% endif %}
