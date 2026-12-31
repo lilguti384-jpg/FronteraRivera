@@ -65,7 +65,7 @@ lang: pt-BR
 
 
     <div class="next-match-board reveal">
-      {% if site.data.partido.fecha == '26/12/2026' and site.data.partido.rival == 'HURACÁN FC' %}{% include campeon-sub17.html %}{% endif %}
+      {% if site.data.partido.rival == 'MAR DE FONDO' and site.data.partido.resultado.marcador == '2 - 1' and site.data.partido.competencia == 'COPA NEXORA PLATA 2026' %}{% include campeon-sub17.html %}{% endif %}
       <div class="next-match-duel">
         <div class="next-match-team">
           <div class="next-match-crest"><img src="{{ site.data.sitio.logo | relative_url }}" alt="Escudo de Frontera Rivera" loading="lazy" width="108" height="122"></div>
@@ -122,6 +122,8 @@ lang: pt-BR
         {% if site.data.partido.resultado.marcador and site.data.partido.resultado.marcador != "" %}
         <div class="match-result"><div><span class="match-panel-eyebrow">ÚLTIMO RESULTADO</span><strong>Frontera Rivera vs. {{ site.data.partido.resultado.rival | escape }}</strong><small>{{ site.data.partido.resultado.fecha | escape }}</small></div><div class="match-score">{{ site.data.partido.resultado.marcador | escape }}</div></div>
         {% if site.data.pt.partido.resultado.resumen and site.data.pt.partido.resultado.resumen != "" %}<p class="match-panel-description">{{ site.data.pt.partido.resultado.resumen | escape }}</p>{% endif %}
+        {% if site.data.pt.partido.anterior %}<div class="match-result"><div><span class="match-panel-eyebrow">CLASSIFICAÇÃO ANUAL</span><strong>Frontera Rivera vs. {{ site.data.pt.partido.anterior.rival | escape }}</strong><small>{{ site.data.pt.partido.anterior.fecha | escape }}</small></div><div class="match-score">{{ site.data.pt.partido.anterior.marcador | escape }}</div></div>
+        <p class="match-panel-description">{{ site.data.pt.partido.anterior.resumen | escape }}</p>{% endif %}
         {% else %}
         <div class="match-empty"><span class="match-empty-mark" aria-hidden="true">⚽</span><div><strong>Resultados em breve</strong><p>Quando houver um resultado confirmado, você o encontrará aqui.</p></div></div>
         {% endif %}

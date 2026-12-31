@@ -1,18 +1,18 @@
 {
   "titulo": "ÚLTIMA PARTIDA (SUB-17)",
   "competencia": "COPA NEXORA PLATA 2026",
-  "rival": "HURACÁN FC",
-  "escudo_rival": "/assets/img/escudo-huracan-fc.png",
-  "fecha": "26/12/2026",
-  "hora": "17:00",
+  "rival": "MAR DE FONDO",
+  "escudo_rival": "/assets/img/escudo-mar-de-fondo.png",
+  "fecha": "",
+  "hora": "",
   "estadio": "",
   "lugar": "",
-  "nota": "O Frontera venceu o Huracán FC por 3 a 2 e conquistou o título da classificação anual da Copa Nexora Plata Sub-17.",
+  "nota": "O Frontera Rivera venceu o Mar de Fondo por 2 a 1 e conquistou a Copa Nexora Plata Sub-17 de 2026.",
   "resultado": {
-    "rival": "Huracán FC",
-    "fecha": "26/12/2026",
-    "marcador": "3 - 2",
-    "resumen": "O Frontera venceu o Huracán FC por 3 a 2 e conquistou o título da classificação anual da Copa Nexora Plata Sub-17."
+    "rival": "Mar de Fondo",
+    "fecha": "",
+    "marcador": "2 - 1",
+    "resumen": "O Frontera Rivera venceu o Mar de Fondo por 2 a 1 e conquistou a Copa Nexora Plata Sub-17 de 2026."
   },
   "entradas": {
     "estado": "Partida encerrada",
@@ -119,5 +119,11 @@
     }
   ],
   "estadisticas": [],
-  "tabla_nota": "Classificação parcial com a vitória do Frontera sobre o Huracán FC. Faltam os demais resultados."
+  "tabla_nota": "Classificação parcial com a vitória do Frontera sobre o Huracán FC. Faltam os demais resultados.",
+  "anterior": {
+    "rival": "Huracán FC",
+    "fecha": "26/12/2026",
+    "marcador": "3 - 2",
+    "resumen": "O Frontera venceu o Huracán FC por 3 a 2 e conquistou o título da classificação anual da Copa Nexora Plata Sub-17."
+  }
 }
